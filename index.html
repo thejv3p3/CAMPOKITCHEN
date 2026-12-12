@@ -1,0 +1,3120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAMPO KITCHEN — Cocina Dominicana &amp; Fusión Caribeña | Las Terrenas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            wood: {
+              950: '#160f0a',
+              900: '#221710',
+              850: '#2d1e15',
+              800: '#39271b',
+              700: '#4f3626',
+              600: '#6b4933',
+              200: '#e8d5be',
+              100: '#f5eadc',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Textura moderna de madera natural y vetas orgánicas */
+    body.wood-texture {
+      background-color: #160f0a;
+      background-image:
+        radial-gradient(ellipse at 18% 12%, rgba(180, 118, 62, 0.14) 0%, transparent 48%),
+        radial-gradient(ellipse at 82% 24%, rgba(138, 82, 38, 0.12) 0%, transparent 52%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 224, 185, 0.022) 0px,
+          rgba(255, 224, 185, 0.022) 2px,
+          rgba(15, 9, 5, 0.16) 2px,
+          rgba(15, 9, 5, 0.16) 9px,
+          rgba(120, 74, 36, 0.032) 9px,
+          rgba(120, 74, 36, 0.032) 18px
+        ),
+        repeating-linear-gradient(
+          88deg,
+          transparent 0px,
+          transparent 26px,
+          rgba(245, 190, 125, 0.018) 26px,
+          rgba(245, 190, 125, 0.018) 28px
+        ),
+        linear-gradient(180deg, #1b120c 0%, #150e09 55%, #110b07 100%);
+    }
+
+    .wood-panel {
+      background:
+        repeating-linear-gradient(
+          94deg,
+          rgba(255, 226, 190, 0.022) 0px,
+          rgba(255, 226, 190, 0.022) 3px,
+          rgba(10, 6, 3, 0.14) 3px,
+          rgba(10, 6, 3, 0.14) 11px
+        ),
+        linear-gradient(145deg, rgba(57, 39, 27, 0.92), rgba(34, 23, 16, 0.95));
+      border-color: rgba(180, 128, 78, 0.24);
+    }
+
+    .wood-card {
+      background:
+        repeating-linear-gradient(
+          91deg,
+          rgba(255, 228, 195, 0.018) 0px,
+          rgba(255, 228, 195, 0.018) 2px,
+          rgba(12, 7, 4, 0.12) 2px,
+          rgba(12, 7, 4, 0.12) 10px
+        ),
+        linear-gradient(160deg, rgba(46, 31, 21, 0.88), rgba(28, 19, 13, 0.93));
+      border-color: rgba(180, 128, 78, 0.2);
+    }
+
+    .wood-card:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      background:
+        repeating-linear-gradient(
+          91deg,
+          rgba(251, 191, 36, 0.03) 0px,
+          rgba(251, 191, 36, 0.03) 2px,
+          rgba(12, 7, 4, 0.12) 2px,
+          rgba(12, 7, 4, 0.12) 10px
+        ),
+        linear-gradient(160deg, rgba(58, 39, 27, 0.92), rgba(34, 23, 16, 0.95));
+    }
+
+    .wood-header-glass {
+      background:
+        repeating-linear-gradient(
+          93deg,
+          rgba(255, 224, 185, 0.02) 0px,
+          rgba(255, 224, 185, 0.02) 2px,
+          rgba(12, 7, 4, 0.18) 2px,
+          rgba(12, 7, 4, 0.18) 9px
+        ),
+        rgba(26, 17, 11, 0.92);
+      backdrop-filter: blur(12px);
+      border-color: rgba(180, 128, 78, 0.25);
+    }
+  </style>
+</head>
+<body class="wood-texture text-stone-100 min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Barra Superior Fija (Aparece al hacer scroll) -->
+  <header id="sticky-header" class="fixed top-0 inset-x-0 z-40 wood-header-glass border-b transition-transform duration-300 -translate-y-full">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#top" class="flex items-center shrink-0" aria-label="CAMPO KITCHEN">
+        <span class="campo-logo-mark inline-flex items-center"></span>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Selector de Idioma Compacto -->
+        <div class="lang-switcher inline-flex items-center rounded-lg bg-wood-950/90 border border-amber-500/25 p-0.5 text-[11px] font-semibold" role="group" aria-label="Idioma / Language / Langue">
+          <button type="button" data-lang="es" class="lang-btn px-2 py-1 rounded-md transition">ES</button>
+          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md transition">EN</button>
+          <button type="button" data-lang="fr" class="lang-btn px-2 py-1 rounded-md transition">FR</button>
+        </div>
+
+        <button id="open-admin-sticky" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-wood-800/90 hover:bg-wood-700 text-amber-200 border border-amber-500/30 text-xs sm:text-sm font-medium transition cursor-pointer">
+          <svg id="sticky-admin-icon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span id="sticky-admin-label" class="hidden md:inline">Admin</span>
+        </button>
+
+        <button id="open-qr-sticky" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-medium transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 4h3v3h-3v-3zm4-4h3v2h-3v-2zm0 4h3v3h-3v-3z" />
+          </svg>
+          <span id="sticky-qr-label" class="hidden sm:inline">Código QR</span>
+        </button>
+
+        <button id="open-cart-sticky" type="button" class="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-wood-950 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="sticky-order-label" class="hidden sm:inline">Pedido</span>
+          <span id="sticky-cart-count" class="px-1.5 py-0.2 rounded-full bg-wood-950 text-amber-300 text-xs font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Encabezado Principal / Hero con Textura de Madera -->
+  <div id="top" class="relative overflow-hidden border-b border-amber-500/20">
+    <div class="relative max-w-6xl mx-auto px-4 pt-6 pb-10 sm:pt-8 sm:pb-14">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <span id="hero-location-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-wood-900/90 border border-amber-500/30 text-amber-300 text-xs font-medium tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          Las Terrenas, Samaná · Rep. Dom.
+        </span>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Selector de Idioma Principal: ES / EN / FR -->
+          <div class="lang-switcher inline-flex items-center rounded-xl bg-wood-900/95 border border-amber-500/30 p-1 text-xs font-semibold shadow-sm" role="group" aria-label="Seleccionar idioma">
+            <button type="button" data-lang="es" class="lang-btn px-2.5 py-1 rounded-lg transition cursor-pointer">ES</button>
+            <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg transition cursor-pointer">EN</button>
+            <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-lg transition cursor-pointer">FR</button>
+          </div>
+
+          <!-- Botón Acceso Administrador (Protegido por PIN) -->
+          <button id="open-admin-hero" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-wood-900/90 hover:bg-wood-800 text-amber-200 border border-amber-500/30 text-xs sm:text-sm font-medium transition cursor-pointer">
+            <svg id="hero-admin-icon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span id="hero-admin-label">Admin</span>
+          </button>
+
+          <button id="open-qr-hero" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wood-900/90 hover:bg-wood-800 text-amber-300 border border-amber-500/35 text-xs sm:text-sm font-medium transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+            </svg>
+            <span id="hero-qr-label">Generar QR</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-3xl">
+        <!-- Logotipo oficial CAMPO KITCHEN sobre fondo transparente -->
+        <div class="mb-4">
+          <span class="campo-logo-mark campo-logo-hero inline-flex items-center"></span>
+        </div>
+        <p id="hero-subtitle" class="text-lg sm:text-xl text-amber-200/90 font-medium mb-2">
+          Cocina dominicana &amp; fusión caribeña
+        </p>
+        <p id="hero-tagline" class="text-stone-300/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Raíces dominicanas, esencia caribeña y sabores sin fronteras.
+        </p>
+      </div>
+
+      <!-- Selector de Carta Principal: Comida / Bar & Cocktails 2027 -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+        <button type="button" data-menu-switch="food" class="menu-switch-btn group flex items-center justify-between p-4 rounded-2xl border text-left transition cursor-pointer">
+          <div>
+            <span id="switch-food-eyebrow" class="block text-[11px] uppercase tracking-wider font-semibold opacity-80">Carta Principal</span>
+            <span id="switch-food-title" class="font-serif text-lg sm:text-xl font-bold">Menú de Cocina</span>
+          </div>
+          <span id="switch-food-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-black/25">83</span>
+        </button>
+
+        <button type="button" data-menu-switch="drinks" class="menu-switch-btn group flex items-center justify-between p-4 rounded-2xl border text-left transition cursor-pointer">
+          <div>
+            <span id="switch-drinks-eyebrow" class="block text-[11px] uppercase tracking-wider font-semibold opacity-80">Bar &amp; Cocktails</span>
+            <span id="switch-drinks-title" class="font-serif text-lg sm:text-xl font-bold">Bebidas 2027</span>
+          </div>
+          <span id="switch-drinks-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-black/25">73</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controles de Búsqueda, Filtro y Subcategorías -->
+  <section class="sticky top-0 z-30 wood-header-glass border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <!-- Buscador -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-amber-300/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+          </svg>
+          <input id="search-input" type="search" placeholder="Buscar plato, ingrediente, cóctel o cerveza..." class="w-full pl-10 pr-9 py-2 rounded-xl bg-wood-950/85 border border-amber-500/25 text-sm text-stone-100 placeholder-stone-400/70 focus:outline-none focus:border-amber-400 transition" />
+          <button id="clear-search" type="button" aria-label="Limpiar búsqueda" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-200 p-1 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filtro Destacados -->
+        <button id="filter-featured" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border text-sm font-medium transition cursor-pointer shrink-0 bg-wood-950/75 text-stone-200 border-amber-500/25 hover:border-amber-400/50">
+          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+          </svg>
+          <span id="featured-btn-label">Favoritos / Especiales</span>
+        </button>
+      </div>
+
+      <!-- Pestañas de Subcategorías -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Categorías del menú"></div>
+    </div>
+  </section>
+
+  <!-- Contenido Principal del Menú -->
+  <main id="menu-container" class="max-w-6xl mx-auto px-4 py-8 pb-28 space-y-12"></main>
+
+  <!-- Pie de Página -->
+  <footer class="border-t border-amber-500/20 bg-wood-950/90 py-10 px-4 mb-16 sm:mb-0">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="mb-2">
+          <span class="campo-logo-mark campo-logo-footer inline-flex items-center"></span>
+        </div>
+        <p id="footer-tagline" class="text-sm text-stone-300">Raíces dominicanas, esencia caribeña y sabores sin fronteras.</p>
+        <p id="footer-location" class="text-xs text-amber-200/75 mt-1">Las Terrenas, Samaná, República Dominicana.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs text-stone-400">
+        <span id="footer-prices-note">Precios expresados en RD$</span>
+        <span>•</span>
+        <button id="footer-admin-btn" type="button" class="text-amber-300/80 hover:text-amber-200 underline underline-offset-4 cursor-pointer">Administrar menú</button>
+        <span>•</span>
+        <button id="footer-qr-btn" type="button" class="text-amber-300 hover:text-amber-200 underline underline-offset-4 cursor-pointer">Descargar tarjeta QR</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra Flotante Inferior de Selección / Pedido -->
+  <div id="floating-cart-bar" class="fixed bottom-4 inset-x-0 z-30 px-4 pointer-events-none transition-all duration-300 opacity-0 translate-y-6">
+    <div class="max-w-2xl mx-auto pointer-events-auto wood-header-glass border border-amber-500/40 rounded-2xl shadow-2xl shadow-black/80 px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold shrink-0" id="bar-item-count">0</div>
+        <div class="truncate">
+          <p id="bar-order-title" class="text-xs text-amber-200/75 font-medium">Tu selección en Campo Kitchen</p>
+          <p class="text-sm sm:text-base font-bold text-stone-100 truncate">
+            <span id="bar-total-label">Subtotal estimado:</span> <span id="bar-total-amount" class="text-amber-400">RD$0</span>
+          </p>
+        </div>
+      </div>
+      <button id="open-cart-bar" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-wood-950 font-semibold text-sm shrink-0 transition cursor-pointer">
+        <span id="bar-view-order">Ver pedido</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cajón / Modal de Pedido -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <div id="cart-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-8">
+      <div class="w-screen max-w-md wood-panel border-l shadow-2xl flex flex-col h-full">
+        <div class="px-5 py-4 border-b border-amber-500/20 flex items-center justify-between">
+          <div>
+            <h2 id="cart-modal-title" class="font-serif text-xl font-bold text-stone-100">Tu Selección</h2>
+            <p id="cart-modal-subtitle" class="text-xs text-amber-200/75">Comparte o envía tu pedido a Campo Kitchen</p>
+          </div>
+          <button id="close-cart-btn" type="button" class="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-wood-800 transition cursor-pointer" aria-label="Cerrar">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="cart-items-list" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+        <div class="p-5 border-t border-amber-500/20 bg-wood-950/80 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label id="label-table" for="order-table" class="block text-[11px] uppercase tracking-wider text-amber-200/75 mb-1">Mesa</label>
+              <input id="order-table" type="text" placeholder="Ej. Mesa 4" class="w-full px-3 py-2 rounded-xl bg-wood-900 border border-amber-500/25 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div class="sm:col-span-2">
+              <label id="label-notes" for="order-notes" class="block text-[11px] uppercase tracking-wider text-amber-200/75 mb-1">Notas / Preferencias</label>
+              <input id="order-notes" type="text" placeholder="Ej. Sin picante, término medio..." class="w-full px-3 py-2 rounded-xl bg-wood-900 border border-amber-500/25 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span id="cart-subtotal-label" class="text-sm text-stone-300">Subtotal estimado</span>
+            <span id="cart-subtotal-value" class="text-lg font-bold text-amber-400">RD$0</span>
+          </div>
+          <p id="cart-weight-note" class="text-[11px] text-stone-400">* Los artículos marcados "por libra" se calculan por 1 lb estimada hasta confirmar peso.</p>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button id="copy-order-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-wood-800 hover:bg-wood-700 text-stone-100 text-sm font-medium border border-amber-500/25 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-order-label">Copiar</span>
+            </button>
+            <button id="send-whatsapp-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition cursor-pointer">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 005.78 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.41zM12.05 21.8a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.46-4.44 9.89-9.91 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+              </svg>
+              <span>WhatsApp</span>
+            </button>
+          </div>
+
+          <button id="clear-cart-btn" type="button" class="w-full text-xs text-stone-400 hover:text-rose-400 py-1 transition cursor-pointer">
+            Vaciar selección
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Acceso Administrador (PIN) -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-auth-title">
+    <div class="min-h-screen px-4 py-8 flex items-center justify-center">
+      <div id="admin-auth-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-xs"></div>
+
+      <div class="relative w-full max-w-sm wood-panel border rounded-2xl shadow-2xl p-6 space-y-5 z-10">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <div>
+              <h2 id="admin-auth-title" class="font-serif text-xl font-bold text-stone-100">Acceso Administrador</h2>
+              <p id="admin-auth-subtitle" class="text-xs text-amber-200/75">Solo el administrador puede modificar el menú</p>
+            </div>
+          </div>
+          <button id="close-admin-auth-btn" type="button" class="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-wood-800 transition cursor-pointer" aria-label="Cerrar">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="admin-pin-form" class="space-y-4">
+          <div>
+            <label id="admin-pin-label" for="admin-pin-input" class="block text-xs font-medium text-amber-200/85 mb-1.5">PIN de administrador</label>
+            <input id="admin-pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••" required class="w-full px-4 py-2.5 rounded-xl bg-wood-950 border border-amber-500/30 text-center text-lg tracking-[0.35em] text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+            <p id="admin-pin-error" class="hidden text-xs text-rose-400 mt-1.5">PIN incorrecto. Inténtalo de nuevo.</p>
+          </div>
+
+          <p id="admin-default-pin-hint" class="text-[11px] text-stone-400 bg-wood-950/70 border border-amber-500/15 rounded-xl px-3 py-2">
+            PIN inicial por defecto: <strong class="text-amber-300">2027</strong> (puedes cambiarlo dentro del panel).
+          </p>
+
+          <button id="admin-unlock-btn" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-wood-950 font-semibold text-sm transition cursor-pointer">
+            Ingresar como Administrador
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Gestor / Editor del Menú (Solo Administrador Autenticado) -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="min-h-screen px-3 sm:px-4 py-6 flex items-start justify-center">
+      <div id="admin-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-xs"></div>
+
+      <div class="relative w-full max-w-5xl wood-panel border rounded-2xl shadow-2xl p-4 sm:p-6 space-y-6 my-4 z-10">
+        <!-- Cabecera del Editor -->
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-amber-500/20 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span id="admin-badge-text">Admin activo</span>
+              </span>
+            </div>
+            <h2 id="admin-modal-title" class="font-serif text-2xl font-bold text-stone-100 mt-1">Gestor del Menú — Campo Kitchen</h2>
+            <p id="admin-modal-subtitle" class="text-xs sm:text-sm text-amber-200/75">Agrega platos o bebidas, cambia precios al instante y guarda automáticamente.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="change-pin-btn" type="button" class="px-3 py-1.5 rounded-xl bg-wood-900 hover:bg-wood-800 text-amber-200 border border-amber-500/25 text-xs font-medium transition cursor-pointer">
+              Cambiar PIN
+            </button>
+            <button id="export-menu-btn" type="button" class="px-3 py-1.5 rounded-xl bg-wood-900 hover:bg-wood-800 text-amber-200 border border-amber-500/25 text-xs font-medium transition cursor-pointer">
+              Exportar JSON
+            </button>
+            <label class="px-3 py-1.5 rounded-xl bg-wood-900 hover:bg-wood-800 text-amber-200 border border-amber-500/25 text-xs font-medium transition cursor-pointer">
+              <span id="import-menu-label">Importar JSON</span>
+              <input id="import-menu-file" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+            <button id="reset-menu-btn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-200 border border-rose-500/30 text-xs font-medium transition cursor-pointer">
+              Restablecer original
+            </button>
+            <button id="lock-admin-btn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-xs font-semibold transition cursor-pointer">
+              Bloquear Admin
+            </button>
+            <button id="close-admin-btn" type="button" class="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-wood-800 transition cursor-pointer" aria-label="Cerrar">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulario Agregar / Editar Plato o Bebida -->
+        <form id="dish-form" class="bg-wood-950/75 border border-amber-500/25 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="dish-form-title" class="font-serif text-lg font-bold text-amber-300">Agregar nuevo plato o bebida</h3>
+            <button id="cancel-edit-dish-btn" type="button" class="hidden text-xs text-stone-300 hover:text-amber-300 underline cursor-pointer">
+              Cancelar edición
+            </button>
+          </div>
+
+          <input type="hidden" id="editing-dish-id" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label id="form-label-menu" for="dish-menu-type" class="block text-xs font-medium text-amber-200/80 mb-1">Carta</label>
+              <select id="dish-menu-type" class="w-full px-3 py-2 rounded-xl bg-wood-900 border border-amber-500/25 text-sm text-stone-100 focus:outline-none focus:border-amber-400"></select>
+            </div>
+            <div>
+              <label id="form-label-category" for="dish-category" class="block text-xs font-medium text-amber-200/80 mb-1">Categoría</label>
+              <select id="dish-category" class="w-full px-3 py-2 rounded-xl bg-wood-900 border border-amber-500/25 text-sm text-stone-100 focus:outline-none focus:border-amber-400"></select>
+            </div>
+            <div>
+              <label id="form-label-price" for="dish-price" class="block text-xs font-medium text-amber-200/80 mb-1">Precio (RD$)</label>
+              <input id="dish-price" type="number" min="0" step="10" required placeholder="850" class="w-full px-3 py-2 rounded-xl bg-wood-900 border border-amber-500/25 text-sm text-stone-100 focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label id="form-label-badge" for="dish-badge" class="block text-xs font-medium text-amber-200/80 mb-1">Etiqueta</label>
+              <select id="dish-badge" class="w-full px-3 py-2 rounded-xl bg-wood-900 border border-amber-500/25 text-sm text-stone-100 focus:outline-none focus:border-amber-400"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-wood-900/70 border border-amber-500/15 space-y-2">
+              <p class="text-xs font-bold text-amber-300">Español (ES)</p>
+              <input id="dish-name-es" type="text" required placeholder="Nombre en español" class="w-full px-3 py-2 rounded-lg bg-wood-950 border border-amber-500/20 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+              <textarea id="dish-desc-es" rows="2" placeholder="Descripción en español" class="w-full px-3 py-2 rounded-lg bg-wood-950 border border-amber-500/20 text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-amber-400"></textarea>
+            </div>
+
+            <div class="p-3 rounded-xl bg-wood-900/70 border border-amber-500/15 space-y-2">
+              <p class="text-xs font-bold text-amber-300">English (EN)</p>
+              <input id="dish-name-en" type="text" placeholder="Name in English (auto if blank)" class="w-full px-3 py-2 rounded-lg bg-wood-950 border border-amber-500/20 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+              <textarea id="dish-desc-en" rows="2" placeholder="Description in English" class="w-full px-3 py-2 rounded-lg bg-wood-950 border border-amber-500/20 text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-amber-400"></textarea>
+            </div>
+
+            <div class="p-3 rounded-xl bg-wood-900/70 border border-amber-500/15 space-y-2">
+              <p class="text-xs font-bold text-amber-300">Français (FR)</p>
+              <input id="dish-name-fr" type="text" placeholder="Nom en français (auto si vide)" class="w-full px-3 py-2 rounded-lg bg-wood-950 border border-amber-500/20 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+              <textarea id="dish-desc-fr" rows="2" placeholder="Description en français" class="w-full px-3 py-2 rounded-lg bg-wood-950 border border-amber-500/20 text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-amber-400"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-4">
+              <label class="inline-flex items-center gap-2 text-xs text-stone-200 cursor-pointer">
+                <input id="dish-featured" type="checkbox" class="rounded border-amber-500/40 bg-wood-900 text-amber-500 focus:ring-amber-400" />
+                <span id="form-label-featured">Marcar como Especial / Destacado</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-xs text-stone-200 cursor-pointer">
+                <input id="dish-per-lb" type="checkbox" class="rounded border-amber-500/40 bg-wood-900 text-amber-500 focus:ring-amber-400" />
+                <span id="form-label-per-lb">Precio "por libra"</span>
+              </label>
+            </div>
+
+            <button id="save-dish-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-wood-950 font-semibold text-sm transition cursor-pointer">
+              Guardar en el menú
+            </button>
+          </div>
+        </form>
+
+        <!-- Cambio Rápido de Precios y Gestión de Platillos -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 id="admin-quick-list-title" class="font-serif text-lg font-bold text-stone-100">Edición rápida de precios y platillos</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="admin-filter-menu" class="px-3 py-1.5 rounded-xl bg-wood-950 border border-amber-500/25 text-xs text-stone-100 focus:outline-none focus:border-amber-400"></select>
+              <input id="admin-filter-search" type="search" placeholder="Filtrar por nombre..." class="px-3 py-1.5 rounded-xl bg-wood-950 border border-amber-500/25 text-xs text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div id="admin-items-list" class="max-h-96 overflow-y-auto divide-y divide-amber-500/15 border border-amber-500/20 rounded-2xl bg-wood-950/65"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Generador de Código QR -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="min-h-screen px-4 py-8 flex items-center justify-center">
+      <div id="qr-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-xs"></div>
+
+      <div class="relative w-full max-w-lg wood-panel border rounded-2xl shadow-2xl p-6 space-y-5 z-10">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 id="qr-modal-title" class="font-serif text-xl font-bold text-stone-100">Código QR del Menú</h2>
+            <p id="qr-modal-subtitle" class="text-xs text-amber-200/75">Genera y descarga una tarjeta QR lista para imprimir en las mesas</p>
+          </div>
+          <button id="close-qr-btn" type="button" class="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-wood-800 transition cursor-pointer" aria-label="Cerrar">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div>
+          <label id="qr-url-label" for="qr-url-input" class="block text-xs font-medium text-amber-200/85 mb-1.5">URL pública de tu menú digital</label>
+          <input id="qr-url-input" type="url" placeholder="https://campokitchen.do/menu" class="w-full px-3.5 py-2.5 rounded-xl bg-wood-950 border border-amber-500/30 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400" />
+          <p id="qr-url-hint" class="text-[11px] text-stone-400 mt-1">
+            Si aún estás probando localmente, escribe la dirección final donde publicarás este archivo HTML.
+          </p>
+        </div>
+
+        <!-- Tarjeta QR imprimible sobre fondo blanco limpio -->
+        <div class="bg-white text-stone-900 rounded-2xl p-6 flex flex-col items-center text-center shadow-inner">
+          <div id="qr-card-logo" class="mb-1 flex items-center justify-center"></div>
+          <p id="qr-card-location" class="text-[11px] text-stone-500 mb-4">Las Terrenas, Samaná</p>
+          <div id="qrcode-box" class="p-3 bg-white rounded-xl border border-stone-200 flex items-center justify-center min-h-[184px] min-w-[184px]"></div>
+          <p id="qr-card-scan-text" class="mt-4 text-xs font-semibold uppercase tracking-wider text-stone-800">Escanea para ver el menú</p>
+          <p id="qr-url-preview" class="mt-1 text-[11px] text-stone-500 break-all max-w-xs"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button id="download-qr-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-wood-950 font-semibold text-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span id="download-qr-label">Descargar tarjeta QR (PNG)</span>
+          </button>
+          <button id="copy-qr-url-btn" type="button" class="px-4 py-2.5 rounded-xl bg-wood-800 hover:bg-wood-700 text-stone-100 text-sm font-medium border border-amber-500/25 transition cursor-pointer">
+            <span id="copy-link-label">Copiar enlace</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación -->
+  <div id="toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-stone-100 text-wood-950 text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+
+  <script>
+    // =========================================================================
+    // LOGOTIPO OFICIAL CAMPO KITCHEN (SVG VECTORIAL CON FONDO 100% TRANSPARENTE)
+    // =========================================================================
+    function renderCampoLogo(variant = 'dark') {
+      const isLightCard = variant === 'light';
+      const mainFill = isLightCard ? '#1c1917' : '#fafaf9';
+      const lineStroke = isLightCard ? '#1c1917' : '#fbbf24';
+      const heightClass = variant === 'hero'
+        ? 'h-12 sm:h-16 w-auto'
+        : variant === 'light'
+          ? 'h-10 w-auto'
+          : 'h-8 sm:h-9 w-auto';
+
+      return `
+        <svg class="${heightClass} select-none" viewBox="0 0 640 135" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CAMPO KITCHEN">
+          <g fill="${mainFill}">
+            <path d="M58 14 C31 14 14 33 14 60 C14 87 31 106 58 106 C71 106 82 101 90 93 L80 83 C74 89 67 92 58 92 C40 92 29 79 29 60 C29 41 40 28 58 28 C67 28 74 31 80 37 L90 27 C82 19 71 14 58 14 Z" />
+            <polygon points="184,14 170,14 143,105 159,105 165,83 189,83 189,70 169,70 177,41 184,65 184,14" />
+            <polygon points="184,14 184,65 191,41 199,70 192,70 192,83 203,83 209,105 225,105 198,14" />
+            <polygon points="274,14 274,105 289,105 289,44 311,78 333,44 333,105 348,105 348,14 332,14 311,49 290,14" />
+            <path d="M406 14 H399 V105 H414 V72 H434 C451 72 462 61 462 43 C462 25 451 14 434 14 H406 Z M414 28 H433 C441 28 447 34 447 43 C447 52 441 58 433 58 H414 V28 Z" />
+            <path d="M558 14 C531 14 514 33 514 60 C514 87 531 106 558 106 C585 106 602 87 602 60 C602 33 585 14 558 14 Z M558 28 C573 28 583 38 585 53 H572 V67 H585 C583 82 573 92 558 92 C540 92 529 79 529 60 C529 41 540 28 558 28 Z" />
+          </g>
+          <g fill="${mainFill}" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="500">
+            <text x="16" y="124">K</text>
+            <text x="118" y="124">I</text>
+            <text x="210" y="124">T</text>
+            <text x="304" y="124">C</text>
+            <text x="403" y="124">H</text>
+            <text x="504" y="124">E</text>
+            <text x="610" y="124">N</text>
+          </g>
+          <line x1="14" y1="132" x2="626" y2="132" stroke="${lineStroke}" stroke-width="2.2" />
+        </svg>
+      `;
+    }
+
+    function applyLogosToDOM() {
+      document.querySelectorAll('.campo-logo-mark').forEach((el) => {
+        if (el.classList.contains('campo-logo-hero')) {
+          el.innerHTML = renderCampoLogo('hero');
+        } else if (el.classList.contains('campo-logo-footer')) {
+          el.innerHTML = renderCampoLogo('footer');
+        } else {
+          el.innerHTML = renderCampoLogo('dark');
+        }
+      });
+      const qrCardLogo = document.getElementById('qr-card-logo');
+      if (qrCardLogo) {
+        qrCardLogo.innerHTML = renderCampoLogo('light');
+      }
+    }
+
+    // =========================================================================
+    // CONFIGURACIÓN GENERAL DE CAMPO KITCHEN
+    // =========================================================================
+    const RESTAURANT_CONFIG = {
+      name: "CAMPO KITCHEN",
+      locationShort: "Las Terrenas, Samaná · Rep. Dom.",
+      locationFull: "Las Terrenas, Samaná, República Dominicana.",
+      currency: "RD$",
+      whatsappNumber: "18090000000",
+      defaultMenuUrl: window.location.href.startsWith("http")
+        ? window.location.href.split("#")[0]
+        : "https://campokitchen.do/menu",
+      defaultAdminPin: "2027"
+    };
+
+    // =========================================================================
+    // DICCIONARIO DE TRADUCCIONES (ESPAÑOL / INGLÉS / FRANCÉS)
+    // =========================================================================
+    const I18N = {
+      es: {
+        pageTitle: "CAMPO KITCHEN — Cocina Dominicana & Fusión Caribeña | Las Terrenas",
+        subtitle: "Cocina dominicana & fusión caribeña",
+        tagline: "Raíces dominicanas, esencia caribeña y sabores sin fronteras.",
+        locationFull: "Las Terrenas, Samaná, República Dominicana.",
+        switchFoodEyebrow: "Carta Principal",
+        switchFoodTitle: "Menú de Cocina",
+        switchDrinksEyebrow: "Bar & Cocktails",
+        switchDrinksTitle: "Bebidas 2027",
+        searchPlaceholder: "Buscar plato, ingrediente, cóctel o cerveza...",
+        clearSearchAria: "Limpiar búsqueda",
+        featuredBtn: "Favoritos / Especiales",
+        allCategory: "Todos",
+        featuredSectionTitle: "Favoritos y Especialidades Seleccionadas",
+        featuredSectionSubtitle: "Creaciones destacadas y recomendaciones de la casa",
+        perLb: "por libra",
+        addBtn: "Agregar",
+        addedToast: (name) => `${name} agregado al pedido`,
+        emptyTitle: "No encontramos resultados",
+        emptyDesc: "Prueba con otro término de búsqueda, cambia de categoría o limpia los filtros activos.",
+        resetFiltersBtn: "Limpiar filtros",
+        footerPricesNote: "Precios expresados en RD$",
+        footerAdminBtn: "Administrar menú",
+        footerQrBtn: "Descargar tarjeta QR",
+        qrBtnHero: "Generar QR",
+        qrBtnSticky: "Código QR",
+        orderBtnSticky: "Pedido",
+        adminBtn: "Admin",
+        adminActiveBadge: "Admin activo",
+        adminAuthTitle: "Acceso Administrador",
+        adminAuthSubtitle: "Solo el administrador puede modificar el menú",
+        adminPinLabel: "PIN de administrador",
+        adminPinError: "PIN incorrecto. Inténtalo de nuevo.",
+        adminDefaultPinHint: (pin) => `PIN inicial por defecto: <strong class="text-amber-300">${pin}</strong> (puedes cambiarlo dentro del panel).`,
+        adminUnlockBtn: "Ingresar como Administrador",
+        adminLockBtn: "Bloquear Admin",
+        adminChangePinBtn: "Cambiar PIN",
+        adminNewPinPrompt: "Ingresa el nuevo PIN de administrador (mínimo 4 dígitos):",
+        adminPinChangedToast: "PIN de administrador actualizado.",
+        adminPinShortToast: "El PIN debe tener al menos 4 caracteres.",
+        adminLockedToast: "Sesión de administrador bloqueada.",
+        barTitle: "Tu selección en Campo Kitchen",
+        barSubtotal: "Subtotal estimado:",
+        barViewOrder: "Ver pedido",
+        cartTitle: "Tu Selección",
+        cartSubtitle: "Comparte o envía tu pedido a Campo Kitchen",
+        cartEmptyTitle: "Tu selección está vacía",
+        cartEmptyDesc: "Toca "Agregar" en cualquier plato o bebida para armar tu comanda.",
+        labelTable: "Mesa",
+        placeholderTable: "Ej. Mesa 4",
+        labelNotes: "Notas / Preferencias",
+        placeholderNotes: "Ej. Sin picante, término medio...",
+        cartSubtotalLabel: "Subtotal estimado",
+        cartWeightNote: "* Los artículos marcados "por libra" se calculan por 1 lb estimada hasta confirmar peso.",
+        copyBtn: "Copiar",
+        copiedBtn: "Copiado",
+        copiedToast: "Pedido copiado al portapapeles",
+        sendWhatsappBtn: "WhatsApp",
+        emptyCartToast: "Agrega al menos un plato o bebida primero",
+        clearCartBtn: "Vaciar selección",
+        qrModalTitle: "Código QR del Menú",
+        qrModalSubtitle: "Genera y descarga una tarjeta QR lista para imprimir en las mesas",
+        qrUrlLabel: "URL pública de tu menú digital",
+        qrUrlHint: "Si aún estás probando localmente, escribe la dirección final donde publicarás este archivo HTML.",
+        qrCardLocation: "Las Terrenas, Samaná",
+        qrScanText: "Escanea para ver el menú",
+        downloadQrBtn: "Descargar tarjeta QR (PNG)",
+        copyLinkBtn: "Copiar enlace",
+        linkCopiedToast: "Enlace copiado",
+        qrDownloadedToast: "Tarjeta QR descargada en PNG",
+        qrErrorToast: "No se pudo generar el código QR. Verifica el enlace.",
+        waHeader: "Hola *CAMPO KITCHEN* 👋, me gustaría realizar el siguiente pedido:",
+        waTable: (t) => `*Mesa:* ${t}`,
+        waNotes: (n) => `*Notas:* ${n}`,
+        waItemLine: (qty, name, price, unit) => `• ${qty}x ${name} — ${price}${unit}`,
+        waEstimatedTotal: (total) => `*Subtotal estimado:* ${total}`,
+        waWeightDisclaimer: "_Nota: los artículos por libra están estimados en 1 lb._",
+        adminTitle: "Gestor del Menú — Campo Kitchen",
+        adminSubtitle: "Agrega platos o bebidas, cambia precios al instante y guarda automáticamente.",
+        adminExport: "Exportar JSON",
+        adminImport: "Importar JSON",
+        adminReset: "Restablecer original",
+        adminResetConfirm: "¿Restablecer todo el menú a su versión original de Campo Kitchen?",
+        adminResetToast: "Menú restablecido a su versión original.",
+        adminImportedToast: "Menú importado correctamente.",
+        adminImportErrorToast: "Archivo JSON inválido.",
+        adminFormAddTitle: "Agregar nuevo plato o bebida",
+        adminFormEditTitle: "Editando elemento del menú",
+        adminCancelEdit: "Cancelar edición",
+        adminMenuFood: "Menú de Cocina",
+        adminMenuDrinks: "Bebidas 2027",
+        adminLabelMenu: "Carta",
+        adminLabelCategory: "Categoría",
+        adminLabelPrice: "Precio (RD$)",
+        adminLabelBadge: "Etiqueta",
+        adminLabelFeatured: "Marcar como Especial / Destacado",
+        adminLabelPerLb: "Precio "por libra"",
+        adminSaveBtn: "Guardar en el menú",
+        adminSavedToast: "Plato o bebida guardado en el menú.",
+        adminQuickListTitle: "Edición rápida de precios y platillos",
+        adminFilterAllMenus: "Todas las cartas",
+        adminFilterSearchPlaceholder: "Filtrar por nombre...",
+        adminEditBtn: "Editar",
+        adminDeleteBtn: "Eliminar",
+        adminDeleteConfirm: (name) => `¿Eliminar "${name}" del menú?`,
+        adminDeletedToast: "Elemento eliminado.",
+        adminPriceUpdatedToast: (name) => `Precio actualizado: ${name}`,
+        badges: {
+          "": "Sin etiqueta",
+          "Especialidad": "Especialidad",
+          "Sabor RD": "Sabor RD",
+          "Fusión": "Fusión",
+          "Del Mar": "Del Mar",
+          "Vegetariano": "Vegetariano",
+          "Compartir": "Compartir",
+          "Sin Alcohol": "Sin Alcohol"
+        }
+      },
+      en: {
+        pageTitle: "CAMPO KITCHEN — Dominican Cuisine & Caribbean Fusion | Las Terrenas",
+        subtitle: "Dominican cuisine & Caribbean fusion",
+        tagline: "Dominican roots, Caribbean essence, and borderless flavors.",
+        locationFull: "Las Terrenas, Samaná, Dominican Republic.",
+        switchFoodEyebrow: "Main Menu",
+        switchFoodTitle: "Kitchen Menu",
+        switchDrinksEyebrow: "Bar & Cocktails",
+        switchDrinksTitle: "Drinks 2027",
+        searchPlaceholder: "Search dish, ingredient, cocktail, or beer...",
+        clearSearchAria: "Clear search",
+        featuredBtn: "Favorites / Specials",
+        allCategory: "All",
+        featuredSectionTitle: "House Favorites & Selected Specials",
+        featuredSectionSubtitle: "Signature creations and house recommendations",
+        perLb: "per lb",
+        addBtn: "Add",
+        addedToast: (name) => `${name} added to order`,
+        emptyTitle: "No matching items found",
+        emptyDesc: "Try another search term, switch categories, or clear active filters.",
+        resetFiltersBtn: "Clear filters",
+        footerPricesNote: "Prices in DOP (RD$)",
+        footerAdminBtn: "Manage menu",
+        footerQrBtn: "Download QR card",
+        qrBtnHero: "Generate QR",
+        qrBtnSticky: "QR Code",
+        orderBtnSticky: "Order",
+        adminBtn: "Admin",
+        adminActiveBadge: "Admin active",
+        adminAuthTitle: "Admin Access",
+        adminAuthSubtitle: "Only the administrator can edit the menu",
+        adminPinLabel: "Admin PIN",
+        adminPinError: "Incorrect PIN. Please try again.",
+        adminDefaultPinHint: (pin) => `Default initial PIN: <strong class="text-amber-300">${pin}</strong> (you can change it inside the panel).`,
+        adminUnlockBtn: "Sign in as Admin",
+        adminLockBtn: "Lock Admin",
+        adminChangePinBtn: "Change PIN",
+        adminNewPinPrompt: "Enter the new admin PIN (at least 4 characters):",
+        adminPinChangedToast: "Admin PIN updated.",
+        adminPinShortToast: "PIN must be at least 4 characters long.",
+        adminLockedToast: "Admin session locked.",
+        barTitle: "Your selection at Campo Kitchen",
+        barSubtotal: "Estimated subtotal:",
+        barViewOrder: "View order",
+        cartTitle: "Your Selection",
+        cartSubtitle: "Share or send your order to Campo Kitchen",
+        cartEmptyTitle: "Your selection is empty",
+        cartEmptyDesc: "Tap "Add" on any dish or drink to build your order.",
+        labelTable: "Table",
+        placeholderTable: "e.g. Table 4",
+        labelNotes: "Notes / Preferences",
+        placeholderNotes: "e.g. No spice, medium rare...",
+        cartSubtotalLabel: "Estimated subtotal",
+        cartWeightNote: "* Items marked "per lb" are calculated at 1 estimated lb until weighed.",
+        copyBtn: "Copy",
+        copiedBtn: "Copied",
+        copiedToast: "Order copied to clipboard",
+        sendWhatsappBtn: "WhatsApp",
+        emptyCartToast: "Add at least one dish or drink first",
+        clearCartBtn: "Clear selection",
+        qrModalTitle: "Menu QR Code",
+        qrModalSubtitle: "Generate and download a printable QR card for tables",
+        qrUrlLabel: "Public URL of your digital menu",
+        qrUrlHint: "If testing locally, enter the final URL where you will host this HTML file.",
+        qrCardLocation: "Las Terrenas, Samaná",
+        qrScanText: "Scan to view the menu",
+        downloadQrBtn: "Download QR card (PNG)",
+        copyLinkBtn: "Copy link",
+        linkCopiedToast: "Link copied",
+        qrDownloadedToast: "QR card downloaded as PNG",
+        qrErrorToast: "Could not generate QR code. Check the URL.",
+        waHeader: "Hello *CAMPO KITCHEN* 👋, I would like to place the following order:",
+        waTable: (t) => `*Table:* ${t}`,
+        waNotes: (n) => `*Notes:* ${n}`,
+        waItemLine: (qty, name, price, unit) => `• ${qty}x ${name} — ${price}${unit}`,
+        waEstimatedTotal: (total) => `*Estimated subtotal:* ${total}`,
+        waWeightDisclaimer: "_Note: per-lb items are estimated at 1 lb._",
+        adminTitle: "Menu Manager — Campo Kitchen",
+        adminSubtitle: "Add dishes or drinks, update prices instantly, and save automatically.",
+        adminExport: "Export JSON",
+        adminImport: "Import JSON",
+        adminReset: "Reset original",
+        adminResetConfirm: "Reset the entire menu back to Campo Kitchen's original menu?",
+        adminResetToast: "Menu reset to original.",
+        adminImportedToast: "Menu imported successfully.",
+        adminImportErrorToast: "Invalid JSON file.",
+        adminFormAddTitle: "Add new dish or drink",
+        adminFormEditTitle: "Editing menu item",
+        adminCancelEdit: "Cancel edit",
+        adminMenuFood: "Kitchen Menu",
+        adminMenuDrinks: "Drinks 2027",
+        adminLabelMenu: "Menu",
+        adminLabelCategory: "Category",
+        adminLabelPrice: "Price (RD$)",
+        adminLabelBadge: "Badge",
+        adminLabelFeatured: "Mark as Special / Featured",
+        adminLabelPerLb: ""Per lb" pricing",
+        adminSaveBtn: "Save to menu",
+        adminSavedToast: "Item saved to menu.",
+        adminQuickListTitle: "Quick price & item editor",
+        adminFilterAllMenus: "All menus",
+        adminFilterSearchPlaceholder: "Filter by name...",
+        adminEditBtn: "Edit",
+        adminDeleteBtn: "Delete",
+        adminDeleteConfirm: (name) => `Delete "${name}" from the menu?`,
+        adminDeletedToast: "Item deleted.",
+        adminPriceUpdatedToast: (name) => `Price updated: ${name}`,
+        badges: {
+          "": "No badge",
+          "Especialidad": "House Special",
+          "Sabor RD": "Dominican Classic",
+          "Fusión": "Fusion",
+          "Del Mar": "Seafood",
+          "Vegetariano": "Vegetarian",
+          "Compartir": "To Share",
+          "Sin Alcohol": "Alcohol-Free"
+        }
+      },
+      fr: {
+        pageTitle: "CAMPO KITCHEN — Cuisine Dominicaine & Fusion Caribéenne | Las Terrenas",
+        subtitle: "Cuisine dominicaine & fusion caribéenne",
+        tagline: "Racines dominicaines, essence caribéenne et saveurs sans frontières.",
+        locationFull: "Las Terrenas, Samaná, République dominicaine.",
+        switchFoodEyebrow: "Carte Principale",
+        switchFoodTitle: "Carte Cuisine",
+        switchDrinksEyebrow: "Bar & Cocktails",
+        switchDrinksTitle: "Boissons 2027",
+        searchPlaceholder: "Rechercher un plat, ingrédient, cocktail ou bière...",
+        clearSearchAria: "Effacer la recherche",
+        featuredBtn: "Favoris / Spécialités",
+        allCategory: "Tout",
+        featuredSectionTitle: "Favoris & Spécialités de la Maison",
+        featuredSectionSubtitle: "Créations signature et recommandations du chef",
+        perLb: "la livre",
+        addBtn: "Ajouter",
+        addedToast: (name) => `${name} ajouté à la commande`,
+        emptyTitle: "Aucun résultat trouvé",
+        emptyDesc: "Essayez un autre mot-clé, changez de catégorie ou réinitialisez les filtres.",
+        resetFiltersBtn: "Réinitialiser les filtres",
+        footerPricesNote: "Prix exprimés en RD$",
+        footerAdminBtn: "Gérer le menu",
+        footerQrBtn: "Télécharger la carte QR",
+        qrBtnHero: "Générer QR",
+        qrBtnSticky: "Code QR",
+        orderBtnSticky: "Commande",
+        adminBtn: "Admin",
+        adminActiveBadge: "Admin actif",
+        adminAuthTitle: "Accès Administrateur",
+        adminAuthSubtitle: "Seul l'administrateur peut modifier le menu",
+        adminPinLabel: "Code PIN administrateur",
+        adminPinError: "Code PIN incorrect. Veuillez réessayer.",
+        adminDefaultPinHint: (pin) => `PIN initial par défaut : <strong class="text-amber-300">${pin}</strong> (modifiable dans le panneau).`,
+        adminUnlockBtn: "Connexion Administrateur",
+        adminLockBtn: "Verrouiller Admin",
+        adminChangePinBtn: "Changer le PIN",
+        adminNewPinPrompt: "Entrez le nouveau PIN administrateur (4 caractères minimum) :",
+        adminPinChangedToast: "PIN administrateur mis à jour.",
+        adminPinShortToast: "Le PIN doit contenir au moins 4 caractères.",
+        adminLockedToast: "Session administrateur verrouillée.",
+        barTitle: "Votre sélection chez Campo Kitchen",
+        barSubtotal: "Sous-total estimé :",
+        barViewOrder: "Voir la commande",
+        cartTitle: "Votre Sélection",
+        cartSubtitle: "Partagez ou envoyez votre commande à Campo Kitchen",
+        cartEmptyTitle: "Votre sélection est vide",
+        cartEmptyDesc: "Appuyez sur « Ajouter » sur un plat ou une boisson pour composer votre commande.",
+        labelTable: "Table",
+        placeholderTable: "Ex. Table 4",
+        labelNotes: "Notes / Préférences",
+        placeholderNotes: "Ex. Sans piment, cuisson à point...",
+        cartSubtotalLabel: "Sous-total estimé",
+        cartWeightNote: "* Les articles indiqués « la livre » sont estimés à 1 lb jusqu'à pesée.",
+        copyBtn: "Copier",
+        copiedBtn: "Copié",
+        copiedToast: "Commande copiée dans le presse-papiers",
+        sendWhatsappBtn: "WhatsApp",
+        emptyCartToast: "Ajoutez d'abord au moins un plat ou une boisson",
+        clearCartBtn: "Vider la sélection",
+        qrModalTitle: "Code QR du Menu",
+        qrModalSubtitle: "Générez et téléchargez une carte QR prête à imprimer pour les tables",
+        qrUrlLabel: "URL publique de votre menu numérique",
+        qrUrlHint: "Si vous testez en local, indiquez l'URL finale où ce fichier HTML sera publié.",
+        qrCardLocation: "Las Terrenas, Samaná",
+        qrScanText: "Scannez pour voir le menu",
+        downloadQrBtn: "Télécharger la carte QR (PNG)",
+        copyLinkBtn: "Copier le lien",
+        linkCopiedToast: "Lien copié",
+        qrDownloadedToast: "Carte QR téléchargée en PNG",
+        qrErrorToast: "Impossible de générer le QR code. Vérifiez le lien.",
+        waHeader: "Bonjour *CAMPO KITCHEN* 👋, je souhaite passer la commande suivante :",
+        waTable: (t) => `*Table :* ${t}`,
+        waNotes: (n) => `*Notes :* ${n}`,
+        waItemLine: (qty, name, price, unit) => `• ${qty}x ${name} — ${price}${unit}`,
+        waEstimatedTotal: (total) => `*Sous-total estimé :* ${total}`,
+        waWeightDisclaimer: "_Note : les articles à la livre sont estimés à 1 lb._",
+        adminTitle: "Gestionnaire du Menu — Campo Kitchen",
+        adminSubtitle: "Ajoutez des plats ou boissons, modifiez les prix instantanément et sauvegardez.",
+        adminExport: "Exporter JSON",
+        adminImport: "Importer JSON",
+        adminReset: "Réinitialiser l'original",
+        adminResetConfirm: "Réinitialiser tout le menu à la version d'origine de Campo Kitchen ?",
+        adminResetToast: "Menu réinitialisé à sa version d'origine.",
+        adminImportedToast: "Menu importé avec succès.",
+        adminImportErrorToast: "Fichier JSON invalide.",
+        adminFormAddTitle: "Ajouter un nouveau plat ou boisson",
+        adminFormEditTitle: "Modification d'un élément du menu",
+        adminCancelEdit: "Annuler la modification",
+        adminMenuFood: "Carte Cuisine",
+        adminMenuDrinks: "Boissons 2027",
+        adminLabelMenu: "Carte",
+        adminLabelCategory: "Catégorie",
+        adminLabelPrice: "Prix (RD$)",
+        adminLabelBadge: "Badge",
+        adminLabelFeatured: "Marquer comme Spécialité / Vedette",
+        adminLabelPerLb: "Prix « à la livre »",
+        adminSaveBtn: "Enregistrer dans le menu",
+        adminSavedToast: "Élément enregistré dans le menu.",
+        adminQuickListTitle: "Édition rapide des prix et plats",
+        adminFilterAllMenus: "Toutes les cartes",
+        adminFilterSearchPlaceholder: "Filtrer par nom...",
+        adminEditBtn: "Modifier",
+        adminDeleteBtn: "Supprimer",
+        adminDeleteConfirm: (name) => `Supprimer « ${name} » du menu ?`,
+        adminDeletedToast: "Élément supprimé.",
+        adminPriceUpdatedToast: (name) => `Prix mis à jour : ${name}`,
+        badges: {
+          "": "Sans badge",
+          "Especialidad": "Spécialité",
+          "Sabor RD": "Classique RD",
+          "Fusión": "Fusion",
+          "Del Mar": "Fruits de mer",
+          "Vegetariano": "Végétarien",
+          "Compartir": "À partager",
+          "Sin Alcohol": "Sans alcool"
+        }
+      }
+    };
+
+    // =========================================================================
+    // CATÁLOGO COMPLETO DE CAMPO KITCHEN (ES / EN / FR)
+    // =========================================================================
+    const DEFAULT_MENU_ITEMS = [
+      // ENTRADAS FRÍAS
+      {
+        id: "ef-1", menu: "food",
+        category: { es: "Entradas Frías", en: "Cold Starters", fr: "Entrées Froides" },
+        name: { es: "Cheesecake de Tres Quesos y Prosciutto", en: "Three-Cheese & Prosciutto Cheesecake", fr: "Cheesecake aux Trois Fromages et Prosciutto" },
+        price: 650,
+        description: {
+          es: "Delicada tarta salada de tres quesos y prosciutto, con un toque mediterráneo.",
+          en: "Delicate savory three-cheese and prosciutto tart with a Mediterranean touch.",
+          fr: "Délicate tarte salée aux trois fromages et prosciutto, avec une touche méditerranéenne."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "ef-2", menu: "food",
+        category: { es: "Entradas Frías", en: "Cold Starters", fr: "Entrées Froides" },
+        name: { es: "Mofongo Tartar", en: "Mofongo Tartar", fr: "Tartare de Mofongo" },
+        price: 650,
+        description: {
+          es: "Plátano maduro, chicharrón, aguacate y pico de gallo, con delicados toques de soja y ajonjolí. Una fusión dominico-asiática.",
+          en: "Sweet plantain, crispy pork cracklings, avocado, and pico de gallo with subtle hints of soy and sesame. A Dominican-Asian fusion.",
+          fr: "Banane plantain mûre, chicharrón, avocat et pico de gallo, relevés de touches de soja et de sésame. Fusion domino-asiatique."
+        },
+        badge: "Fusión", featured: true
+      },
+      {
+        id: "ef-3", menu: "food",
+        category: { es: "Entradas Frías", en: "Cold Starters", fr: "Entrées Froides" },
+        name: { es: "Tartar de Atún", en: "Tuna Tartar", fr: "Tartare de Thon" },
+        price: 750,
+        description: {
+          es: "Atún fresco, aguacate y mango, armonizados con un delicado aderezo.",
+          en: "Fresh tuna, avocado, and mango harmonized with a delicate dressing.",
+          fr: "Thon frais, avocat et mangue mariés à une vinaigrette délicate."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "ef-4", menu: "food",
+        category: { es: "Entradas Frías", en: "Cold Starters", fr: "Entrées Froides" },
+        name: { es: "Ceviche de Dorado", en: "Mahi-Mahi Ceviche", fr: "Ceviche de Mahi-Mahi (Dorado)" },
+        price: 750,
+        description: {
+          es: "Dorado fresco marinado en cítricos, con aromas y sabores tropicales.",
+          en: "Fresh mahi-mahi cured in citrus with tropical aromas and flavors.",
+          fr: "Mahi-mahi frais mariné aux agrumes, aux arômes et saveurs tropicaux."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "ef-5", menu: "food",
+        category: { es: "Entradas Frías", en: "Cold Starters", fr: "Entrées Froides" },
+        name: { es: "Ceviche de Salmón", en: "Salmon Ceviche", fr: "Ceviche de Saumon" },
+        price: 850,
+        description: {
+          es: "Salmón marinado en cítricos, con un refrescante equilibrio de sabores.",
+          en: "Salmon cured in citrus with a refreshing balance of flavors.",
+          fr: "Saumon mariné aux agrumes, offrant un équilibre frais et délicat."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "ef-6", menu: "food",
+        category: { es: "Entradas Frías", en: "Cold Starters", fr: "Entrées Froides" },
+        name: { es: "Mix de Hummus", en: "Artisanal Hummus Mix", fr: "Assortiment de Houmous" },
+        price: 650,
+        description: {
+          es: "Selección de hummus artesanales, una experiencia de sabores y texturas.",
+          en: "Selection of artisanal hummus, a blend of rich flavors and textures.",
+          fr: "Sélection de houmous artisanaux, un jeu de saveurs et de textures."
+        },
+        badge: "Vegetariano", featured: false
+      },
+      {
+        id: "ef-7", menu: "food",
+        category: { es: "Entradas Frías", en: "Cold Starters", fr: "Entrées Froides" },
+        name: { es: "Carpaccio de Res", en: "Beef Carpaccio", fr: "Carpaccio de Bœuf" },
+        price: 750,
+        description: {
+          es: "Finas láminas de res, parmesano y un delicado toque de aceite de oliva.",
+          en: "Thinly sliced beef, parmesan, and a delicate touch of olive oil.",
+          fr: "Fines tranches de bœuf, parmesan et filet d'huile d'olive délicat."
+        },
+        badge: "", featured: false
+      },
+      {
+        id: "ef-8", menu: "food",
+        category: { es: "Entradas Frías", en: "Cold Starters", fr: "Entrées Froides" },
+        name: { es: "Carpaccio de Tomate y Burrata", en: "Tomato & Burrata Carpaccio", fr: "Carpaccio de Tomate et Burrata" },
+        price: 650,
+        description: {
+          es: "Tomates frescos y cremosa burrata con esencia mediterránea.",
+          en: "Fresh tomatoes and creamy burrata with a Mediterranean essence.",
+          fr: "Tomates fraîches et burrata crémeuse à l'accent méditerranéen."
+        },
+        badge: "Vegetariano", featured: false
+      },
+
+      // ENTRADAS CALIENTES
+      {
+        id: "ec-1", menu: "food",
+        category: { es: "Entradas Calientes", en: "Hot Starters", fr: "Entrées Chaudes" },
+        name: { es: "Pataconcitos", en: "Mini Patacones", fr: "Mini Patacones" },
+        price: 550,
+        description: {
+          es: "Crujientes canastas de plátano verde rellenas de chicharrón o ropa vieja.",
+          en: "Crispy green plantain cups filled with pork cracklings or shredded beef (ropa vieja).",
+          fr: "Paniers croustillants de banane plantain verte garnis de chicharrón ou de ropa vieja."
+        },
+        badge: "Sabor RD", featured: false
+      },
+      {
+        id: "ec-2", menu: "food",
+        category: { es: "Entradas Calientes", en: "Hot Starters", fr: "Entrées Chaudes" },
+        name: { es: "Calamares Mixtos", en: "Mixed Calamari", fr: "Calamars Assortis" },
+        price: 550,
+        description: {
+          es: "Una deliciosa combinación de calamares con irresistibles texturas.",
+          en: "A delicious combination of calamari with irresistible textures.",
+          fr: "Un assortiment gourmand de calamars aux textures irrésistibles."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "ec-3", menu: "food",
+        category: { es: "Entradas Calientes", en: "Hot Starters", fr: "Entrées Chaudes" },
+        name: { es: "Rollos de Berenjena", en: "Eggplant Rolls", fr: "Roulés d'Aubergine" },
+        price: 550,
+        description: {
+          es: "Delicados rollos de berenjena con un corazón cremoso y gratinado.",
+          en: "Delicate eggplant rolls with a creamy baked cheese center.",
+          fr: "Délicats roulés d'aubergine au cœur fondant et gratiné."
+        },
+        badge: "Vegetariano", featured: false
+      },
+
+      // CROQUETAS ARTESANALES
+      {
+        id: "ca-1", menu: "food",
+        category: { es: "Croquetas Artesanales", en: "Artisanal Croquettes", fr: "Croquettes Artisanales" },
+        name: { es: "Croquetas de Pollo", en: "Chicken Croquettes", fr: "Croquettes de Poulet" },
+        price: 350,
+        description: {
+          es: "Crujientes por fuera, suaves y cremosas por dentro.",
+          en: "Crispy on the outside, soft and creamy on the inside.",
+          fr: "Croustillantes à l'extérieur, fondantes et crémeuses à l'intérieur."
+        },
+        badge: "", featured: false
+      },
+      {
+        id: "ca-2", menu: "food",
+        category: { es: "Croquetas Artesanales", en: "Artisanal Croquettes", fr: "Croquettes Artisanales" },
+        name: { es: "Croquetas Campo", en: "Campo Croquettes", fr: "Croquettes Campo" },
+        price: 450,
+        description: {
+          es: "Exquisita combinación de papa, queso y tocineta.",
+          en: "Exquisite blend of potato, cheese, and bacon.",
+          fr: "Mariage savoureux de pomme de terre, fromage et bacon."
+        },
+        badge: "Especialidad", featured: false
+      },
+
+      // ENSALADAS
+      {
+        id: "en-1", menu: "food",
+        category: { es: "Ensaladas", en: "Salads", fr: "Salades" },
+        name: { es: "César Tropical Crispy", en: "Crispy Tropical Caesar", fr: "César Tropicale Croustillante" },
+        price: 700,
+        description: {
+          es: "Lechuga fresca, pollo crujiente y parmesano, con un toque tropical.",
+          en: "Fresh lettuce, crispy chicken, and parmesan with a tropical twist.",
+          fr: "Laitue fraîche, poulet croustillant et parmesan, avec une touche tropicale."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "en-2", menu: "food",
+        category: { es: "Ensaladas", en: "Salads", fr: "Salades" },
+        name: { es: "Solara Burrata", en: "Solara Burrata Salad", fr: "Salade Solara Burrata" },
+        price: 850,
+        description: {
+          es: "Cremosa burrata acompañada de vegetales frescos y aromas mediterráneos.",
+          en: "Creamy burrata served with fresh vegetables and Mediterranean aromas.",
+          fr: "Burrata crémeuse accompagnée de légumes frais et d'arômes méditerranéens."
+        },
+        badge: "Vegetariano", featured: false
+      },
+      {
+        id: "en-3", menu: "food",
+        category: { es: "Ensaladas", en: "Salads", fr: "Salades" },
+        name: { es: "Brisa de Quisqueya", en: "Quisqueya Breeze Salad", fr: "Salade Brise de Quisqueya" },
+        price: 850,
+        description: {
+          es: "Lechugas frescas, rúcula, camarones, aguacate y chips de plátano, armonizados con un aderezo tropical de la casa.",
+          en: "Fresh greens, arugula, shrimp, avocado, and plantain chips tossed in our house tropical dressing.",
+          fr: "Jeunes pousses, roquette, crevettes, avocat et chips de plantain, relevés d'une vinaigrette tropicale maison."
+        },
+        badge: "Del Mar", featured: false
+      },
+
+      // ESPECIALIDADES DE LA CASA
+      {
+        id: "ed-1", menu: "food",
+        category: { es: "Especialidades de la Casa", en: "House Specialties", fr: "Spécialités de la Maison" },
+        name: { es: "Chivo de la Doña", en: "Chivo de la Doña (Slow-Cooked Goat)", fr: "Chivo de la Doña (Chèvre Mijotée)" },
+        price: 1250,
+        description: {
+          es: "Chivo cocinado lentamente, conservando la esencia de la cocina tradicional dominicana.",
+          en: "Slow-cooked goat preserving the authentic essence of traditional Dominican cuisine.",
+          fr: "Viande de chèvre mijotée lentement, fidèle à la tradition culinaire dominicaine."
+        },
+        badge: "Sabor RD", featured: true
+      },
+      {
+        id: "ed-2", menu: "food",
+        category: { es: "Especialidades de la Casa", en: "House Specialties", fr: "Spécialités de la Maison" },
+        name: { es: "Chivo Corona’o", en: "Chivo Corona’o", fr: "Chivo Corona’o" },
+        price: 1650,
+        description: {
+          es: "Una elegante reinterpretación del chivo criollo, con el sello de Campo Kitchen.",
+          en: "An elevated reinterpretation of Dominican goat with Campo Kitchen's signature touch.",
+          fr: "Une réinterprétation élégante de la chèvre criolla, signée Campo Kitchen."
+        },
+        badge: "Especialidad", featured: true
+      },
+      {
+        id: "ed-3", menu: "food",
+        category: { es: "Especialidades de la Casa", en: "House Specialties", fr: "Spécialités de la Maison" },
+        name: { es: "Roulé de Pechuga Campo", en: "Campo Stuffed Chicken Roulade", fr: "Roulé de Poulet façon Campo" },
+        price: 850,
+        description: {
+          es: "Pechuga de pollo enrollada y rellena, acompañada de una delicada salsa de la casa.",
+          en: "Rolled and stuffed chicken breast served with a delicate house sauce.",
+          fr: "Blanc de poulet roulé et farci, servi avec une sauce délicate de la maison."
+        },
+        badge: "Especialidad", featured: false
+      },
+      {
+        id: "ed-4", menu: "food",
+        category: { es: "Especialidades de la Casa", en: "House Specialties", fr: "Spécialités de la Maison" },
+        name: { es: "Dorado Campo Kitchen", en: "Campo Kitchen Mahi-Mahi", fr: "Dorado (Mahi-Mahi) Campo Kitchen" },
+        price: 850,
+        description: {
+          es: "Dorado en crujiente costra de coco y panko, sobre arroz caldoso y una delicada salsa de coco.",
+          en: "Mahi-mahi in a crispy coconut and panko crust over soupy rice with a delicate coconut sauce.",
+          fr: "Mahi-mahi en croûte croustillante de coco et panko, sur riz mijoté et sauce coco légère."
+        },
+        badge: "Especialidad", featured: true
+      },
+      {
+        id: "ed-5", menu: "food",
+        category: { es: "Especialidades de la Casa", en: "House Specialties", fr: "Spécialités de la Maison" },
+        name: { es: "Vela del Mar", en: "Vela del Mar", fr: "Vela del Mar" },
+        price: 1350,
+        description: {
+          es: "Una creación de autor que captura la esencia y los sabores del mar Caribe.",
+          en: "A signature chef creation capturing the essence and flavors of the Caribbean Sea.",
+          fr: "Une création signature capturant l'essence et les saveurs de la mer des Caraïbes."
+        },
+        badge: "Del Mar", featured: true
+      },
+      {
+        id: "ed-6", menu: "food",
+        category: { es: "Especialidades de la Casa", en: "House Specialties", fr: "Spécialités de la Maison" },
+        name: { es: "Vela Terra", en: "Vela Terra", fr: "Vela Terra" },
+        price: 1150,
+        description: {
+          es: "Una exquisita combinación de sabores de la tierra con el sello de nuestra cocina.",
+          en: "An exquisite blend of earthy flavors with our kitchen's signature touch.",
+          fr: "Un mariage raffiné des saveurs du terroir avec la signature de notre cuisine."
+        },
+        badge: "Especialidad", featured: false
+      },
+      {
+        id: "ed-7", menu: "food",
+        category: { es: "Especialidades de la Casa", en: "House Specialties", fr: "Spécialités de la Maison" },
+        name: { es: "Picadera Campo", en: "Picadera Campo (For 4)", fr: "Picadera Campo (Pour 4)" },
+        price: 3500,
+        description: {
+          es: "Selección de nuestras especialidades, ideal para compartir entre cuatro personas.",
+          en: "Assortment of our specialties, ideal for sharing among four guests.",
+          fr: "Sélection de nos spécialités, idéale à partager à quatre convives."
+        },
+        badge: "Compartir", featured: true
+      },
+      {
+        id: "ed-8", menu: "food",
+        category: { es: "Especialidades de la Casa", en: "House Specialties", fr: "Spécialités de la Maison" },
+        name: { es: "Salmón a la Toscana", en: "Tuscan Salmon", fr: "Saumon à la Toscane" },
+        price: 1150,
+        description: {
+          es: "Salmón en cremosa salsa toscana, con espinacas, tomates y papas salteadas.",
+          en: "Salmon in a creamy Tuscan sauce with spinach, tomatoes, and sautéed potatoes.",
+          fr: "Saumon en sauce toscane crémeuse, avec épinards, tomates et pommes de terre sautées."
+        },
+        badge: "Fusión", featured: false
+      },
+
+      // MOFON BOWL
+      {
+        id: "mb-1", menu: "food",
+        category: { es: "Mofon Bowl", en: "Mofon Bowl", fr: "Mofon Bowl" },
+        name: { es: "Mofon Bowl Campo", en: "Campo Mofon Bowl", fr: "Mofon Bowl Campo" },
+        price: 800,
+        description: {
+          es: "Tradicional plátano verde majado, acompañado de chicharrón o calamares.",
+          en: "Traditional mashed green plantain served with crispy pork cracklings or calamari.",
+          fr: "Banane plantain verte pilée traditionnelle, servie avec chicharrón ou calamars."
+        },
+        badge: "Sabor RD", featured: true
+      },
+      {
+        id: "mb-2", menu: "food",
+        category: { es: "Mofon Bowl", en: "Mofon Bowl", fr: "Mofon Bowl" },
+        name: { es: "Mofon Bowl Tropical", en: "Tropical Mofon Bowl", fr: "Mofon Bowl Tropical" },
+        price: 850,
+        description: {
+          es: "Coronado con jugosas costillas glaseadas en salsa BBQ.",
+          en: "Topped with juicy pork ribs glazed in BBQ sauce.",
+          fr: "Couronné de tendres travers de porc laqués à la sauce BBQ."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "mb-3", menu: "food",
+        category: { es: "Mofon Bowl", en: "Mofon Bowl", fr: "Mofon Bowl" },
+        name: { es: "Mofon Bowl Marino — Camarones", en: "Seafood Mofon Bowl — Shrimp", fr: "Mofon Bowl Marin — Crevettes" },
+        price: 850,
+        description: {
+          es: "Marino: una exquisita combinación de sabores criollos y caribeños, con camarones.",
+          en: "Seafood blend of Creole and Caribbean flavors with shrimp.",
+          fr: "Alliance créole et caribéenne aux saveurs marines, avec crevettes."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "mb-4", menu: "food",
+        category: { es: "Mofon Bowl", en: "Mofon Bowl", fr: "Mofon Bowl" },
+        name: { es: "Mofon Bowl Marino — Pulpo", en: "Seafood Mofon Bowl — Octopus", fr: "Mofon Bowl Marin — Poulpe" },
+        price: 1050,
+        description: {
+          es: "Marino: una exquisita combinación de sabores criollos y caribeños, con pulpo.",
+          en: "Seafood blend of Creole and Caribbean flavors with tender octopus.",
+          fr: "Alliance créole et caribéenne aux saveurs marines, avec poulpe."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "mb-5", menu: "food",
+        category: { es: "Mofon Bowl", en: "Mofon Bowl", fr: "Mofon Bowl" },
+        name: { es: "Mofon Bowl Dorado — Pollo en Crema", en: "Golden Mofon Bowl — Creamy Chicken", fr: "Mofon Bowl Doré — Poulet à la Crème" },
+        price: 650,
+        description: {
+          es: "Dorado: una irresistible combinación de sabores y texturas cremosas, con pollo en crema.",
+          en: "Golden creamy combination of flavors and textures with chicken in cream sauce.",
+          fr: "Association dorée et crémeuse de saveurs et textures, au poulet en sauce crème."
+        },
+        badge: "Sabor RD", featured: false
+      },
+      {
+        id: "mb-6", menu: "food",
+        category: { es: "Mofon Bowl", en: "Mofon Bowl", fr: "Mofon Bowl" },
+        name: { es: "Mofon Bowl Dorado — Albóndigas en Crema y Queso", en: "Golden Mofon Bowl — Meatballs in Cream & Cheese", fr: "Mofon Bowl Doré — Boulettes Crème & Fromage" },
+        price: 650,
+        description: {
+          es: "Dorado: una irresistible combinación de sabores y texturas cremosas, con albóndigas en crema y queso.",
+          en: "Golden creamy combination of flavors and textures with meatballs in cream and cheese.",
+          fr: "Association dorée et crémeuse de saveurs et textures, aux boulettes crème et fromage."
+        },
+        badge: "Sabor RD", featured: false
+      },
+      {
+        id: "mb-7", menu: "food",
+        category: { es: "Mofon Bowl", en: "Mofon Bowl", fr: "Mofon Bowl" },
+        name: { es: "Mofon Bowl Cordon Bleu", en: "Cordon Bleu Mofon Bowl", fr: "Mofon Bowl Cordon Bleu" },
+        price: 950,
+        description: {
+          es: "Tradición dominicana fusionada con los clásicos sabores del cordon bleu.",
+          en: "Dominican tradition fused with classic cordon bleu flavors.",
+          fr: "Tradition dominicaine mariée aux saveurs classiques du cordon bleu."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "mb-8", menu: "food",
+        category: { es: "Mofon Bowl", en: "Mofon Bowl", fr: "Mofon Bowl" },
+        name: { es: "Yaroa de Mofongo", en: "Mofongo Yaroa", fr: "Yaroa de Mofongo" },
+        price: 700,
+        description: {
+          es: "Una irresistible combinación de sabores criollos, carne y queso fundido.",
+          en: "An irresistible blend of Creole flavors, seasoned meat, and melted cheese.",
+          fr: "Un mélange irrésistible de saveurs créoles, viande et fromage fondu."
+        },
+        badge: "Sabor RD", featured: false
+      },
+
+      // TACOS DE PLÁTANO
+      {
+        id: "tp-1", menu: "food",
+        category: { es: "Tacos de Plátano", en: "Plantain Tacos", fr: "Tacos de Plantain" },
+        name: { es: "Tacos de Plátano — Camarones", en: "Plantain Tacos — Shrimp", fr: "Tacos de Plantain — Crevettes" },
+        price: 800,
+        description: {
+          es: "Tacos artesanales a base de plátano, con auténtica esencia caribeña y camarones.",
+          en: "Artisanal plantain tacos with authentic Caribbean essence and shrimp.",
+          fr: "Tacos artisanaux à base de plantain, à l'essence caribéenne authentique, aux crevettes."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "tp-2", menu: "food",
+        category: { es: "Tacos de Plátano", en: "Plantain Tacos", fr: "Tacos de Plantain" },
+        name: { es: "Tacos de Plátano — Pollo", en: "Plantain Tacos — Chicken", fr: "Tacos de Plantain — Poulet" },
+        price: 650,
+        description: {
+          es: "Tacos artesanales a base de plátano, con auténtica esencia caribeña y pollo.",
+          en: "Artisanal plantain tacos with authentic Caribbean essence and chicken.",
+          fr: "Tacos artisanaux à base de plantain, à l'essence caribéenne authentique, au poulet."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "tp-3", menu: "food",
+        category: { es: "Tacos de Plátano", en: "Plantain Tacos", fr: "Tacos de Plantain" },
+        name: { es: "Tacos de Plátano — Ropa Vieja", en: "Plantain Tacos — Ropa Vieja", fr: "Tacos de Plantain — Ropa Vieja" },
+        price: 700,
+        description: {
+          es: "Tacos artesanales a base de plátano, con auténtica esencia caribeña y ropa vieja.",
+          en: "Artisanal plantain tacos with authentic Caribbean essence and shredded beef.",
+          fr: "Tacos artisanaux à base de plantain, à l'essence caribéenne authentique, au bœuf effiloché."
+        },
+        badge: "Sabor RD", featured: false
+      },
+
+      // DE LA TIERRA
+      {
+        id: "dt-1", menu: "food",
+        category: { es: "De la Tierra", en: "From the Land", fr: "De la Terre" },
+        name: { es: "Rib Eye", en: "Rib Eye Steak", fr: "Entrecôte Rib Eye" },
+        price: 2250,
+        description: {
+          es: "Exquisito corte de res marmoleado, jugoso y preparado a la parrilla.",
+          en: "Exquisite marbled beef cut, juicy and grilled to perfection.",
+          fr: "Pièce de bœuf persillée savoureuse, juteuse et grillée au feu."
+        },
+        badge: "Especialidad", featured: true
+      },
+      {
+        id: "dt-2", menu: "food",
+        category: { es: "De la Tierra", en: "From the Land", fr: "De la Terre" },
+        name: { es: "Churrasco Angus", en: "Angus Churrasco", fr: "Churrasco Angus" },
+        price: 1950,
+        description: {
+          es: "Selecto corte Angus a la parrilla, de intensa personalidad y sabor.",
+          en: "Select grilled Angus cut with bold character and rich flavor.",
+          fr: "Coupe Angus sélectionnée et grillée, au caractère et goût affirmés."
+        },
+        badge: "Especialidad", featured: false
+      },
+      {
+        id: "dt-3", menu: "food",
+        category: { es: "De la Tierra", en: "From the Land", fr: "De la Terre" },
+        name: { es: "Filete de Res Café de París", en: "Beef Tenderloin Café de París", fr: "Filet de Bœuf Café de Paris" },
+        price: 1350,
+        description: {
+          es: "Tierno filete de res acompañado de nuestra aromática salsa Café de París.",
+          en: "Tender beef tenderloin served with our aromatic Café de París sauce.",
+          fr: "Tendre filet de bœuf accompagné de notre sauce aromatique Café de Paris."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "dt-4", menu: "food",
+        category: { es: "De la Tierra", en: "From the Land", fr: "De la Terre" },
+        name: { es: "Pechuga de Pollo", en: "Grilled Chicken Breast", fr: "Blanc de Poulet Grillé" },
+        price: 600,
+        description: {
+          es: "Jugosa pechuga a la plancha con delicados sazones.",
+          en: "Juicy griddled chicken breast with delicate seasonings.",
+          fr: "Blanc de poulet juteux poêlé aux épices délicates."
+        },
+        badge: "", featured: false
+      },
+      {
+        id: "dt-5", menu: "food",
+        category: { es: "De la Tierra", en: "From the Land", fr: "De la Terre" },
+        name: { es: "Pechuga a la Crema", en: "Creamy Chicken Breast", fr: "Blanc de Poulet à la Crème" },
+        price: 700,
+        description: {
+          es: "Pechuga de pollo bañada en una suave salsa cremosa.",
+          en: "Chicken breast bathed in a smooth, creamy sauce.",
+          fr: "Blanc de poulet nappé d'une sauce douce et crémeuse."
+        },
+        badge: "", featured: false
+      },
+      {
+        id: "dt-6", menu: "food",
+        category: { es: "De la Tierra", en: "From the Land", fr: "De la Terre" },
+        name: { es: "Costillas BBQ", en: "BBQ Pork Ribs", fr: "Travers de Porc BBQ" },
+        price: 850,
+        description: {
+          es: "Tiernas costillas de cerdo, cocinadas lentamente y glaseadas en salsa BBQ.",
+          en: "Tender pork ribs slow-cooked and glazed in BBQ sauce.",
+          fr: "Travers de porc fondants, mijotés lentement et laqués à la sauce BBQ."
+        },
+        badge: "", featured: false
+      },
+
+      // HAMBURGUESAS
+      {
+        id: "hb-1", menu: "food",
+        category: { es: "Hamburguesas", en: "Burgers", fr: "Burgers" },
+        name: { es: "La Tres Golpes", en: "La Tres Golpes Burger", fr: "Burger La Tres Golpes" },
+        price: 650,
+        description: {
+          es: "Jugosa carne de res, chicharrón crujiente, queso frito y huevo, con auténtica esencia dominicana.",
+          en: "Juicy beef patty, crispy pork cracklings, fried cheese, and egg with authentic Dominican spirit.",
+          fr: "Steak de bœuf juteux, chicharrón croustillant, fromage frit et œuf, esprit dominicain."
+        },
+        badge: "Sabor RD", featured: true
+      },
+      {
+        id: "hb-2", menu: "food",
+        category: { es: "Hamburguesas", en: "Burgers", fr: "Burgers" },
+        name: { es: "Terra Burger", en: "Terra Burger", fr: "Terra Burger" },
+        price: 680,
+        description: {
+          es: "Jugosa carne de res, queso Camembert y prosciutto, armonizados con nuestra salsa especial de ajonjolí.",
+          en: "Juicy beef patty, Camembert cheese, and prosciutto paired with our special sesame sauce.",
+          fr: "Steak de bœuf juteux, camembert et prosciutto, relevés d'une sauce spéciale au sésame."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "hb-3", menu: "food",
+        category: { es: "Hamburguesas", en: "Burgers", fr: "Burgers" },
+        name: { es: "Tropical Burger", en: "Tropical Burger", fr: "Tropical Burger" },
+        price: 700,
+        description: {
+          es: "Una irresistible combinación de sabores dulces, salados y caribeños.",
+          en: "An irresistible blend of sweet, savory, and Caribbean flavors.",
+          fr: "Un mariage irrésistible de saveurs sucrées, salées et caribéennes."
+        },
+        badge: "Fusión", featured: false
+      },
+
+      // DEL MAR
+      {
+        id: "dm-1", menu: "food",
+        category: { es: "Del Mar", en: "From the Sea", fr: "De la Mer" },
+        name: { es: "Pescado Chillo", en: "Whole Red Snapper (Chillo)", fr: "Vivaneau Rouge Entier (Chillo)" },
+        price: 1250, perLb: true,
+        description: {
+          es: "Chillo entero con auténticos sabores del Caribe.",
+          en: "Whole red snapper prepared with authentic Caribbean flavors.",
+          fr: "Vivaneau entier aux saveurs authentiques des Caraïbes."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "dm-2", menu: "food",
+        category: { es: "Del Mar", en: "From the Sea", fr: "De la Mer" },
+        name: { es: "Filete de Dorado", en: "Mahi-Mahi Fillet", fr: "Filet de Mahi-Mahi (Dorado)" },
+        price: 750,
+        description: {
+          es: "Delicado filete de dorado preparado con aromáticos sazones.",
+          en: "Delicate mahi-mahi fillet seasoned with aromatic herbs and spices.",
+          fr: "Filet de mahi-mahi délicat relevé d'aromates parfumés."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "dm-3", menu: "food",
+        category: { es: "Del Mar", en: "From the Sea", fr: "De la Mer" },
+        name: { es: "Pulpo", en: "Grilled Octopus", fr: "Poulpe Grillé" },
+        price: 950,
+        description: {
+          es: "Pulpo tierno a la parrilla, con un delicado toque de especias.",
+          en: "Tender grilled octopus with a delicate touch of spices.",
+          fr: "Poulpe tendre grillé, relevé d'une touche délicate d'épices."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "dm-4", menu: "food",
+        category: { es: "Del Mar", en: "From the Sea", fr: "De la Mer" },
+        name: { es: "Lambí al Gusto", en: "Conch Prepared Your Way (Lambí)", fr: "Lambí à Votre Goût" },
+        price: 850,
+        description: {
+          es: "Un clásico del Caribe preparado al estilo de tu preferencia.",
+          en: "A Caribbean classic prepared in the style of your choice.",
+          fr: "Un classique des Caraïbes préparé selon votre préférence."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "dm-5", menu: "food",
+        category: { es: "Del Mar", en: "From the Sea", fr: "De la Mer" },
+        name: { es: "Langosta a la Parrilla", en: "Grilled Lobster", fr: "Langouste Grillée" },
+        price: 1550, perLb: true,
+        description: {
+          es: "Exquisita langosta a la parrilla, resaltando su delicado sabor natural.",
+          en: "Exquisite grilled lobster highlighting its delicate natural flavor.",
+          fr: "Langouste grillée sublimant sa saveur naturelle et délicate."
+        },
+        badge: "Del Mar", featured: true
+      },
+      {
+        id: "dm-6", menu: "food",
+        category: { es: "Del Mar", en: "From the Sea", fr: "De la Mer" },
+        name: { es: "Langostinos a la Parrilla", en: "Grilled Jumbo Prawns", fr: "Grosses Crevettes / Langoustines Grillées" },
+        price: 1350, perLb: true,
+        description: {
+          es: "Jugosos langostinos con delicados aromas y sabores.",
+          en: "Juicy jumbo prawns with delicate aromas and flavors.",
+          fr: "Grosses crevettes juteuses aux arômes délicats."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "dm-7", menu: "food",
+        category: { es: "Del Mar", en: "From the Sea", fr: "De la Mer" },
+        name: { es: "Camarones a la Parrilla", en: "Grilled Shrimp", fr: "Crevettes Grillées" },
+        price: 900,
+        description: {
+          es: "Camarones a la parrilla con el toque especial de nuestra cocina.",
+          en: "Grilled shrimp finished with our kitchen's special touch.",
+          fr: "Crevettes grillées à la touche spéciale de notre cuisine."
+        },
+        badge: "Del Mar", featured: false
+      },
+      {
+        id: "dm-8", menu: "food",
+        category: { es: "Del Mar", en: "From the Sea", fr: "De la Mer" },
+        name: { es: "Parrillada de Mariscos", en: "Grilled Seafood Platter", fr: "Grillade de Fruits de Mer" },
+        price: 3500,
+        description: {
+          es: "Una exquisita selección de mariscos a la parrilla, ideal para compartir.",
+          en: "An exquisite selection of grilled seafood, ideal for sharing.",
+          fr: "Une sélection raffinée de fruits de mer grillés, idéale à partager."
+        },
+        badge: "Compartir", featured: true
+      },
+
+      // PASTAS
+      {
+        id: "ps-1", menu: "food",
+        category: { es: "Pastas", en: "Pastas", fr: "Pâtes" },
+        name: { es: "Carboñesa", en: "Carboñesa Pasta", fr: "Pâtes Carboñesa" },
+        price: 650,
+        description: {
+          es: "Una irresistible fusión entre la clásica carbonara y la tradicional boloñesa.",
+          en: "An irresistible fusion of classic carbonara and traditional bolognese.",
+          fr: "Une fusion irrésistible entre la carbonara classique et la bolognaise traditionnelle."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "ps-2", menu: "food",
+        category: { es: "Pastas", en: "Pastas", fr: "Pâtes" },
+        name: { es: "Pasta Pollo y Bistro", en: "Chicken & Bistro Pasta", fr: "Pâtes Poulet façon Bistro" },
+        price: 700,
+        description: {
+          es: "Pasta con jugosos trozos de pollo y una delicada salsa estilo bistro.",
+          en: "Pasta with juicy chicken pieces and a delicate bistro-style sauce.",
+          fr: "Pâtes aux morceaux de poulet juteux et sauce délicate façon bistro."
+        },
+        badge: "", featured: false
+      },
+      {
+        id: "ps-3", menu: "food",
+        category: { es: "Pastas", en: "Pastas", fr: "Pâtes" },
+        name: { es: "Pasta Pesto Burrata", en: "Burrata Pesto Pasta", fr: "Pâtes au Pesto et Burrata" },
+        price: 850,
+        description: {
+          es: "Cremosa pasta al pesto de albahaca, coronada con burrata fresca.",
+          en: "Creamy basil pesto pasta topped with fresh burrata.",
+          fr: "Pâtes crémeuses au pesto de basilic, surmontées de burrata fraîche."
+        },
+        badge: "Vegetariano", featured: false
+      },
+      {
+        id: "ps-4", menu: "food",
+        category: { es: "Pastas", en: "Pastas", fr: "Pâtes" },
+        name: { es: "Cremosa Mar y Tierra", en: "Creamy Surf & Turf Pasta", fr: "Pâtes Crémeuses Mer & Terre" },
+        price: 1150,
+        description: {
+          es: "Una delicada combinación de sabores del mar y la tierra en salsa cremosa.",
+          en: "A delicate blend of surf and turf flavors in a creamy sauce.",
+          fr: "Un mariage délicat de saveurs mer et terre dans une sauce crémeuse."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "ps-5", menu: "food",
+        category: { es: "Pastas", en: "Pastas", fr: "Pâtes" },
+        name: { es: "Pasta de Mar", en: "Seafood Pasta", fr: "Pâtes aux Fruits de Mer" },
+        price: 1250,
+        description: {
+          es: "Exquisita pasta con una selección de mariscos y aromas mediterráneos.",
+          en: "Exquisite pasta with a selection of seafood and Mediterranean aromas.",
+          fr: "Pâtes raffinées aux fruits de mer et arômes méditerranéens."
+        },
+        badge: "Del Mar", featured: false
+      },
+
+      // ARROCES
+      {
+        id: "ar-1", menu: "food",
+        category: { es: "Arroces", en: "Rice Dishes", fr: "Riz" },
+        name: { es: "Arroz Chaufa del Mar", en: "Seafood Chaufa Rice", fr: "Riz Chaufa de la Mer" },
+        price: 1250,
+        description: {
+          es: "Arroz salteado al wok con mariscos y auténticos sabores orientales.",
+          en: "Wok-seared rice with seafood and authentic eastern flavors.",
+          fr: "Riz sauté au wok aux fruits de mer et saveurs orientales authentiques."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "ar-2", menu: "food",
+        category: { es: "Arroces", en: "Rice Dishes", fr: "Riz" },
+        name: { es: "Arroz Chaufa Terra", en: "Terra Chaufa Rice", fr: "Riz Chaufa Terra" },
+        price: 1050,
+        description: {
+          es: "Arroz salteado con carnes y vegetales, de inspiración asiática.",
+          en: "Stir-fried rice with meats and vegetables with Asian inspiration.",
+          fr: "Riz sauté aux viandes et légumes d'inspiration asiatique."
+        },
+        badge: "Fusión", featured: false
+      },
+      {
+        id: "ar-3", menu: "food",
+        category: { es: "Arroces", en: "Rice Dishes", fr: "Riz" },
+        name: { es: "Arroz Caldoso de Camarones y Guandules", en: "Shrimp & Pigeon Pea Soupy Rice", fr: "Riz Mijoté aux Crevettes et Pois d'Angole" },
+        price: 850,
+        description: {
+          es: "Una cremosa combinación de camarones y guandules con esencia dominicana.",
+          en: "A creamy combination of shrimp and pigeon peas with Dominican essence.",
+          fr: "Un mariage crémeux de crevettes et pois d'angole à l'essence dominicaine."
+        },
+        badge: "Sabor RD", featured: true
+      },
+
+      // GUARNICIONES
+      { id: "gu-1", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Bola de Mofongo", en: "Mofongo Ball", fr: "Boule de Mofongo" }, price: 350, description: { es: "Majado tradicional de plátano verde.", en: "Traditional mashed green plantain.", fr: "Purée traditionnelle de banane plantain verte." }, badge: "Sabor RD", featured: false },
+      { id: "gu-2", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Papas Fritas", en: "French Fries", fr: "Frites" }, price: 200, description: { es: "Crujientes papas fritas doradas.", en: "Crispy golden french fries.", fr: "Frites dorées et croustillantes." }, badge: "", featured: false },
+      { id: "gu-3", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Yucas Fritas", en: "Fried Cassava", fr: "Manioc Frit" }, price: 200, description: { es: "Crujientes bastones de yuca frita.", en: "Crispy fried cassava sticks.", fr: "Bâtonnets de manioc croustillants." }, badge: "Sabor RD", featured: false },
+      { id: "gu-4", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Puré de Papas", en: "Mashed Potatoes", fr: "Purée de Pommes de Terre" }, price: 250, description: { es: "Puré suave y cremoso.", en: "Smooth and creamy mashed potatoes.", fr: "Purée lisse et crémeuse." }, badge: "", featured: false },
+      { id: "gu-5", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Papas Salteadas", en: "Sautéed Potatoes", fr: "Pommes de Terre Sautées" }, price: 250, description: { es: "Papas salteadas con finas hierbas.", en: "Herb-sautéed potatoes.", fr: "Pommes de terre sautées aux herbes." }, badge: "", featured: false },
+      { id: "gu-6", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Arroz", en: "White Rice", fr: "Riz Blanc" }, price: 200, description: { es: "Arroz blanco recién hecho.", en: "Freshly steamed white rice.", fr: "Riz blanc cuit à la vapeur." }, badge: "", featured: false },
+      { id: "gu-7", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Moro", en: "Moro Rice", fr: "Riz Moro" }, price: 200, description: { es: "Clásico moro dominicano.", en: "Classic Dominican moro rice.", fr: "Riz moro dominicain traditionnel." }, badge: "Sabor RD", featured: false },
+      { id: "gu-8", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Tostones", en: "Twice-Fried Plantains", fr: "Tostones" }, price: 200, description: { es: "Crujientes tostones de plátano verde.", en: "Crispy twice-fried green plantains.", fr: "Bananes plantains vertes frites deux fois." }, badge: "Sabor RD", featured: false },
+      { id: "gu-9", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Vegetales", en: "Seasonal Vegetables", fr: "Légumes de Saison" }, price: 300, description: { es: "Vegetales frescos salteados al momento.", en: "Fresh vegetables sautéed to order.", fr: "Légumes frais sautés à la commande." }, badge: "Vegetariano", featured: false },
+      { id: "gu-10", menu: "food", category: { es: "Guarniciones", en: "Sides", fr: "Accompagnements" }, name: { es: "Ensalada Verde", en: "Green Salad", fr: "Salade Verte" }, price: 250, description: { es: "Hojas verdes frescas de temporada.", en: "Fresh seasonal leafy greens.", fr: "Feuilles vertes fraîches de saison." }, badge: "Vegetariano", featured: false },
+
+      // POSTRES
+      { id: "po-1", menu: "food", category: { es: "Postres", en: "Desserts", fr: "Desserts" }, name: { es: "Flan de Coco", en: "Coconut Flan", fr: "Flan à la Noix de Coco" }, price: 300, description: { es: "Suave y cremoso flan de coco bañado en caramelo.", en: "Smooth and creamy coconut flan glazed in caramel.", fr: "Flan fondant et crémeux à la coco nappé de caramel." }, badge: "Sabor RD", featured: true },
+      { id: "po-2", menu: "food", category: { es: "Postres", en: "Desserts", fr: "Desserts" }, name: { es: "Brownie con Helado", en: "Brownie with Ice Cream", fr: "Brownie et Glace" }, price: 450, description: { es: "Intenso brownie de chocolate acompañado de helado.", en: "Rich chocolate brownie served with ice cream.", fr: "Brownie au chocolat intense servi avec sa boule de glace." }, badge: "", featured: false },
+      { id: "po-3", menu: "food", category: { es: "Postres", en: "Desserts", fr: "Desserts" }, name: { es: "Pudín de Pan con Helado", en: "Bread Pudding with Ice Cream", fr: "Pudding Maison et Glace" }, price: 450, description: { es: "Un clásico artesanal acompañado de una delicada porción de helado.", en: "An artisanal classic served with a scoop of ice cream.", fr: "Un classique artisanal accompagné d'une portion de glace." }, badge: "", featured: false },
+      { id: "po-4", menu: "food", category: { es: "Postres", en: "Desserts", fr: "Desserts" }, name: { es: "Jalea de Coco con Batata", en: "Coconut & Sweet Potato Jelly", fr: "Gelée Coco et Patate Douce" }, price: 250, description: { es: "Tradición dominicana en una exquisita combinación de coco y batata.", en: "Dominican tradition in an exquisite blend of coconut and sweet potato.", fr: "Tradition dominicaine dans un mariage exquis de coco et patate douce." }, badge: "Sabor RD", featured: false },
+      { id: "po-5", menu: "food", category: { es: "Postres", en: "Desserts", fr: "Desserts" }, name: { es: "Cheesecake de Pistacho", en: "Pistachio Cheesecake", fr: "Cheesecake à la Pistache" }, price: 550, description: { es: "Delicada tarta de queso con el irresistible sabor del pistacho.", en: "Delicate cheesecake with irresistible pistachio flavor.", fr: "Délicat cheesecake à la saveur irrésistible de pistache." }, badge: "Especialidad", featured: true },
+
+      // BAR & COCKTAILS 2027 — CÓCTELES CLÁSICOS
+      { id: "cc-1", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Mojito Clásico", en: "Classic Mojito", fr: "Mojito Classique" }, price: 300, description: { es: "Ron, hierbabuena fresca, lima, azúcar y soda.", en: "Rum, fresh mint, lime, sugar, and soda.", fr: "Rhum, menthe fraîche, citron vert, sucre et eau gazeuse." }, badge: "", featured: false },
+      { id: "cc-2", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Mojito de Sabores", en: "Flavored Mojito", fr: "Mojito Aromatisé" }, price: 400, description: { es: "Variación frutal del mojito clásico de la casa.", en: "Fruity twist on our classic mojito.", fr: "Déclinaison fruitée de notre mojito classique." }, badge: "", featured: false },
+      { id: "cc-3", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Mojito Jack Frost", en: "Jack Frost Mojito", fr: "Mojito Jack Frost" }, price: 450, description: { es: "Versión refrescante y helada del mojito.", en: "Crisp, frosty take on the classic mojito.", fr: "Version fraîche et givrée du mojito." }, badge: "", featured: false },
+      { id: "cc-4", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Mojito de Remolacha", en: "Beetroot Mojito", fr: "Mojito à la Betterave" }, price: 450, description: { es: "Mojito vibrante con toque de remolacha.", en: "Vibrant mojito with a touch of beetroot.", fr: "Mojito éclatant relevé d'une touche de betterave." }, badge: "Fusión", featured: false },
+      { id: "cc-5", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Caipirinha Clásica", en: "Classic Caipirinha", fr: "Caïpirinha Classique" }, price: 300, description: { es: "Cachaça, lima fresca macerada y azúcar.", en: "Cachaça, muddled fresh lime, and sugar.", fr: "Cachaça, citron vert frais pilé et sucre." }, badge: "", featured: false },
+      { id: "cc-6", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Caipirinha de Sabores", en: "Flavored Caipirinha", fr: "Caïpirinha Aromatisée" }, price: 400, description: { es: "Caipirinha con notas frutales tropicales.", en: "Caipirinha with tropical fruit notes.", fr: "Caïpirinha aux notes de fruits tropicaux." }, badge: "", featured: false },
+      { id: "cc-7", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Long Island", en: "Long Island Iced Tea", fr: "Long Island Iced Tea" }, price: 400, description: { es: "Clásico cóctel cítrico con destilados blancos, triple sec y cola.", en: "Classic citrus cocktail with white spirits, triple sec, and cola.", fr: "Cocktail classique aux agrumes, spiritueux blancs, triple sec et cola." }, badge: "", featured: false },
+      { id: "cc-8", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Coco Loco", en: "Coco Loco", fr: "Coco Loco" }, price: 400, description: { es: "Cóctel tropical cremoso de esencia caribeña.", en: "Creamy tropical cocktail with Caribbean flair.", fr: "Cocktail tropical crémeux à l'accent caribéen." }, badge: "Sabor RD", featured: true },
+      { id: "cc-9", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Piña Colada sin Alcohol", en: "Virgin Piña Colada", fr: "Piña Colada sans Alcool" }, price: 300, description: { es: "Piña natural y crema de coco sin alcohol.", en: "Fresh pineapple and coconut cream, alcohol-free.", fr: "Ananas frais et crème de coco sans alcool." }, badge: "Sin Alcohol", featured: false },
+      { id: "cc-10", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Piña Colada con Alcohol", en: "Classic Piña Colada", fr: "Piña Colada Classique" }, price: 400, description: { es: "Ron, piña natural y crema de coco.", en: "Rum, fresh pineapple, and coconut cream.", fr: "Rhum, ananas frais et crème de coco." }, badge: "", featured: false },
+      { id: "cc-11", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Cuba Libre", en: "Cuba Libre", fr: "Cuba Libre" }, price: 250, description: { es: "Ron, refresco de cola y lima fresca.", en: "Rum, cola, and fresh lime.", fr: "Rhum, cola et citron vert frais." }, badge: "", featured: false },
+      { id: "cc-12", menu: "drinks", category: { es: "Cócteles Clásicos", en: "Classic Cocktails", fr: "Cocktails Classiques" }, name: { es: "Santo Libre", en: "Santo Libre", fr: "Santo Libre" }, price: 250, description: { es: "Clásico refrescante al estilo dominicano.", en: "Refreshing Dominican-style classic.", fr: "Classique rafraîchissant à la dominicaine." }, badge: "Sabor RD", featured: false },
+
+      // CÓCTELES ESPECIALES
+      { id: "ce-1", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Violette", en: "Violette", fr: "Violette" }, price: 550, description: { es: "Cóctel especial de la casa con notas florales y aromáticas.", en: "House signature cocktail with floral and aromatic notes.", fr: "Cocktail signature de la maison aux notes florales et aromatiques." }, badge: "Especialidad", featured: true },
+      { id: "ce-2", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Sol de Quisqueya", en: "Sol de Quisqueya", fr: "Sol de Quisqueya" }, price: 550, description: { es: "Creación especial inspirada en el sol caribeño.", en: "Special creation inspired by the Caribbean sun.", fr: "Création spéciale inspirée du soleil des Caraïbes." }, badge: "Especialidad", featured: true },
+      { id: "ce-3", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Moscow Mule", en: "Moscow Mule", fr: "Moscow Mule" }, price: 480, description: { es: "Vodka, cerveza de jengibre y lima fresca.", en: "Vodka, ginger beer, and fresh lime.", fr: "Vodka, ginger beer et citron vert frais." }, badge: "", featured: false },
+      { id: "ce-4", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Dominican Mule", en: "Dominican Mule", fr: "Dominican Mule" }, price: 480, description: { es: "Versión dominicana del mule con carácter tropical.", en: "Dominican take on the mule with tropical character.", fr: "Version dominicaine du mule au caractère tropical." }, badge: "Sabor RD", featured: false },
+      { id: "ce-5", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Brazilian Mule", en: "Brazilian Mule", fr: "Brazilian Mule" }, price: 480, description: { es: "Mule vibrante con inspiración brasileña.", en: "Vibrant mule with Brazilian inspiration.", fr: "Mule dynamique d'inspiration brésilienne." }, badge: "", featured: false },
+      { id: "ce-6", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Mexican Mule", en: "Mexican Mule", fr: "Mexican Mule" }, price: 550, description: { es: "Mule con acento mexicano y toque cítrico.", en: "Mule with Mexican flair and citrus notes.", fr: "Mule à l'accent mexicain et notes d'agrumes." }, badge: "", featured: false },
+      { id: "ce-7", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "American Mule", en: "American Mule", fr: "American Mule" }, price: 550, description: { es: "Mule clásico con perfil americano.", en: "Classic mule with an American profile.", fr: "Mule classique au profil américain." }, badge: "", featured: false },
+      { id: "ce-8", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Italian Mule", en: "Italian Mule", fr: "Italian Mule" }, price: 550, description: { es: "Mule con matices aromáticos italianos.", en: "Mule with Italian aromatic nuances.", fr: "Mule aux nuances aromatiques italiennes." }, badge: "", featured: false },
+      { id: "ce-9", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Carajillo", en: "Carajillo", fr: "Carajillo" }, price: 550, description: { es: "Café expreso intenso combinado con licor.", en: "Bold espresso blended with liqueur.", fr: "Espresso intense marié à une liqueur." }, badge: "", featured: false },
+      { id: "ce-10", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Negroni", en: "Negroni", fr: "Negroni" }, price: 550, description: { es: "Ginebra, vermut rojo y bitter italiano.", en: "Gin, sweet vermouth, and Italian bitter.", fr: "Gin, vermouth rouge et bitter italien." }, badge: "", featured: false },
+      { id: "ce-11", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Espresso Martini", en: "Espresso Martini", fr: "Espresso Martini" }, price: 550, description: { es: "Cóctel cremoso y elegante con café expreso.", en: "Smooth, elegant cocktail crafted with espresso.", fr: "Cocktail onctueux et élégant à l'espresso." }, badge: "Especialidad", featured: true },
+      { id: "ce-12", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Sex on the Jungle", en: "Sex on the Jungle", fr: "Sex on the Jungle" }, price: 450, description: { es: "Cóctel frutal de espíritu tropical.", en: "Fruity cocktail with a tropical spirit.", fr: "Cocktail fruité à l'esprit tropical." }, badge: "", featured: false },
+      { id: "ce-13", menu: "drinks", category: { es: "Cócteles Especiales", en: "Signature Cocktails", fr: "Cocktails Signature" }, name: { es: "Piña Colada Original", en: "Original Piña Colada", fr: "Piña Colada Originale" }, price: 550, description: { es: "Receta original de la casa, cremosa y tropical.", en: "Our original creamy, tropical house recipe.", fr: "Recette originale de la maison, crémeuse et tropicale." }, badge: "Especialidad", featured: false },
+
+      // MARGARITA COLLECTION
+      { id: "mg-1", menu: "drinks", category: { es: "Margarita Collection", en: "Margarita Collection", fr: "Collection Margarita" }, name: { es: "Margarita Original", en: "Original Margarita", fr: "Margarita Originale" }, price: 350, description: { es: "Tequila, licor de naranja y lima fresca.", en: "Tequila, orange liqueur, and fresh lime.", fr: "Tequila, liqueur d'orange et citron vert frais." }, badge: "", featured: false },
+      { id: "mg-2", menu: "drinks", category: { es: "Margarita Collection", en: "Margarita Collection", fr: "Collection Margarita" }, name: { es: "3 x Margarita", en: "3 x Margarita", fr: "3 x Margarita" }, price: 850, description: { es: "Trío de margaritas ideal para compartir.", en: "Trio of margaritas ideal for sharing.", fr: "Trio de margaritas idéal à partager." }, badge: "Compartir", featured: true },
+      { id: "mg-3", menu: "drinks", category: { es: "Margarita Collection", en: "Margarita Collection", fr: "Collection Margarita" }, name: { es: "Strawberry Margarita", en: "Strawberry Margarita", fr: "Margarita à la Fraise" }, price: 550, description: { es: "Margarita fresca con fresa natural.", en: "Fresh margarita blended with strawberry.", fr: "Margarita fraîche à la fraise." }, badge: "", featured: false },
+      { id: "mg-4", menu: "drinks", category: { es: "Margarita Collection", en: "Margarita Collection", fr: "Collection Margarita" }, name: { es: "Strawberry Coconut Cream", en: "Strawberry Coconut Cream Margarita", fr: "Margarita Fraise & Crème de Coco" }, price: 550, description: { es: "Fresa y crema de coco en armonía.", en: "Strawberry and coconut cream in harmony.", fr: "Fraise et crème de coco en harmonie." }, badge: "Fusión", featured: false },
+      { id: "mg-5", menu: "drinks", category: { es: "Margarita Collection", en: "Margarita Collection", fr: "Collection Margarita" }, name: { es: "Aperol Margarita", en: "Aperol Margarita", fr: "Aperol Margarita" }, price: 600, description: { es: "Fusión cítrica y amarga de Aperol y tequila.", en: "Citrus-bitter fusion of Aperol and tequila.", fr: "Fusion agrumes et amertume entre Aperol et tequila." }, badge: "Fusión", featured: false },
+      { id: "mg-6", menu: "drinks", category: { es: "Margarita Collection", en: "Margarita Collection", fr: "Collection Margarita" }, name: { es: "Margarita Corona", en: "Corona Margarita", fr: "Margarita Corona" }, price: 650, description: { es: "Margarita coronada con cerveza Corona.", en: "Margarita topped with an inverted Corona.", fr: "Margarita servie avec une Corona renversée." }, badge: "", featured: false },
+      { id: "mg-7", menu: "drinks", category: { es: "Margarita Collection", en: "Margarita Collection", fr: "Collection Margarita" }, name: { es: "Margarita Colada", en: "Margarita Colada", fr: "Margarita Colada" }, price: 650, description: { es: "Encuentro tropical entre margarita y piña colada.", en: "Tropical meeting of margarita and piña colada.", fr: "Rencontre tropicale entre margarita et piña colada." }, badge: "", featured: false },
+
+      // DAIQUIRIS
+      { id: "dq-1", menu: "drinks", category: { es: "Daiquiris", en: "Daiquiris", fr: "Daïquiris" }, name: { es: "Daiquiri de Limón", en: "Lime Daiquiri", fr: "Daïquiri Citron Vert" }, price: 450, description: { es: "Refrescante daiquiri cítrico de limón.", en: "Refreshing citrus lime daiquiri.", fr: "Daïquiri citronné et rafraîchissant." }, badge: "", featured: false },
+      { id: "dq-2", menu: "drinks", category: { es: "Daiquiris", en: "Daiquiris", fr: "Daïquiris" }, name: { es: "Limoncello Limone", en: "Limoncello Limone Daiquiri", fr: "Daïquiri Limoncello Limone" }, price: 550, description: { es: "Toque aromático de limoncello y cítricos frescos.", en: "Aromatic touch of limoncello and fresh citrus.", fr: "Note aromatique de limoncello et agrumes frais." }, badge: "", featured: false },
+      { id: "dq-3", menu: "drinks", category: { es: "Daiquiris", en: "Daiquiris", fr: "Daïquiris" }, name: { es: "Daiquiri de Fresa", en: "Strawberry Daiquiri", fr: "Daïquiri à la Fraise" }, price: 450, description: { es: "Daiquiri frutal con fresa.", en: "Fruity strawberry daiquiri.", fr: "Daïquiri fruité à la fraise." }, badge: "", featured: false },
+
+      // SANGRÍAS
+      { id: "sg-1", menu: "drinks", category: { es: "Sangrías", en: "Sangrias", fr: "Sangrias" }, name: { es: "Sangría Roja", en: "Red Sangria", fr: "Sangria Rouge" }, price: 550, description: { es: "Vino tinto, frutas frescas y toque cítrico.", en: "Red wine, fresh fruit, and a citrus touch.", fr: "Vin rouge, fruits frais et touche d'agrumes." }, badge: "", featured: false },
+      { id: "sg-2", menu: "drinks", category: { es: "Sangrías", en: "Sangrias", fr: "Sangrias" }, name: { es: "Sangría Blanca", en: "White Sangria", fr: "Sangria Blanche" }, price: 550, description: { es: "Vino blanco refrescante con frutas.", en: "Refreshing white wine with fruit.", fr: "Vin blanc rafraîchissant aux fruits." }, badge: "", featured: false },
+      { id: "sg-3", menu: "drinks", category: { es: "Sangrías", en: "Sangrias", fr: "Sangrias" }, name: { es: "Sangría Apple Cava", en: "Apple Cava Sangria", fr: "Sangria Apple Cava" }, price: 580, description: { es: "Burbujeante cava con notas de manzana.", en: "Sparkling cava with crisp apple notes.", fr: "Cava pétillant aux notes de pomme." }, badge: "", featured: false },
+
+      // SPRITZ COLLECTION
+      { id: "sp-1", menu: "drinks", category: { es: "Spritz Collection", en: "Spritz Collection", fr: "Collection Spritz" }, name: { es: "Aperol Spritz", en: "Aperol Spritz", fr: "Aperol Spritz" }, price: 550, description: { es: "Aperol, espumoso y rodaja de naranja.", en: "Aperol, sparkling wine, and orange slice.", fr: "Aperol, vin pétillant et tranche d'orange." }, badge: "", featured: false },
+      { id: "sp-2", menu: "drinks", category: { es: "Spritz Collection", en: "Spritz Collection", fr: "Collection Spritz" }, name: { es: "Spritz Frutales", en: "Fruity Spritz", fr: "Spritz Fruités" }, price: 550, description: { es: "Variedad de spritz con notas frutales.", en: "Assorted spritzes with fruity notes.", fr: "Spritz aux notes fruitées." }, badge: "", featured: false },
+      { id: "sp-3", menu: "drinks", category: { es: "Spritz Collection", en: "Spritz Collection", fr: "Collection Spritz" }, name: { es: "Hugo Spritz", en: "Hugo Spritz", fr: "Hugo Spritz" }, price: 650, description: { es: "Fresco y aromático con flor de saúco y menta.", en: "Crisp and aromatic with elderflower and mint.", fr: "Frais et aromatique à la fleur de sureau et menthe." }, badge: "", featured: false },
+      { id: "sp-4", menu: "drinks", category: { es: "Spritz Collection", en: "Spritz Collection", fr: "Collection Spritz" }, name: { es: "Caramel Spritz", en: "Caramel Spritz", fr: "Caramel Spritz" }, price: 580, description: { es: "Spritz con un toque dulce de caramelo.", en: "Spritz with a sweet caramel twist.", fr: "Spritz relevé d'une touche de caramel." }, badge: "", featured: false },
+
+      // CERVEZAS NACIONALES
+      { id: "cn-1", menu: "drinks", category: { es: "Cervezas Nacionales", en: "Local Beers", fr: "Bières Locales" }, name: { es: "Presidente Regular", en: "Presidente Regular", fr: "Presidente Classique" }, price: 250, description: { es: "Cerveza dominicana bien fría.", en: "Ice-cold Dominican beer.", fr: "Bière dominicaine bien fraîche." }, badge: "Sabor RD", featured: false },
+      { id: "cn-2", menu: "drinks", category: { es: "Cervezas Nacionales", en: "Local Beers", fr: "Bières Locales" }, name: { es: "Presidente Light", en: "Presidente Light", fr: "Presidente Light" }, price: 250, description: { es: "Ligera y refrescante.", en: "Light and refreshing.", fr: "Légère et rafraîchissante." }, badge: "Sabor RD", featured: false },
+      { id: "cn-3", menu: "drinks", category: { es: "Cervezas Nacionales", en: "Local Beers", fr: "Bières Locales" }, name: { es: "One", en: "One Beer", fr: "Bière One" }, price: 250, description: { es: "Cerveza nacional refrescante.", en: "Refreshing local beer.", fr: "Bière locale rafraîchissante." }, badge: "Sabor RD", featured: false },
+      { id: "cn-4", menu: "drinks", category: { es: "Cervezas Nacionales", en: "Local Beers", fr: "Bières Locales" }, name: { es: "Bohemia", en: "Bohemia", fr: "Bohemia" }, price: 300, description: { es: "Clásica cerveza dominicana.", en: "Classic Dominican beer.", fr: "Bière dominicaine classique." }, badge: "Sabor RD", featured: false },
+
+      // CERVEZAS INTERNACIONALES
+      { id: "ci-1", menu: "drinks", category: { es: "Cervezas Internacionales", en: "Imported Beers", fr: "Bières Importées" }, name: { es: "Corona", en: "Corona", fr: "Corona" }, price: 300, description: { es: "Cerveza rubia importada.", en: "Imported pale lager.", fr: "Bière blonde importée." }, badge: "", featured: false },
+      { id: "ci-2", menu: "drinks", category: { es: "Cervezas Internacionales", en: "Imported Beers", fr: "Bières Importées" }, name: { es: "Stella Artois", en: "Stella Artois", fr: "Stella Artois" }, price: 300, description: { es: "Lager europea de sabor equilibrado.", en: "European lager with balanced flavor.", fr: "Bière blonde européenne équilibrée." }, badge: "", featured: false },
+      { id: "ci-3", menu: "drinks", category: { es: "Cervezas Internacionales", en: "Imported Beers", fr: "Bières Importées" }, name: { es: "Michelob Ultra", en: "Michelob Ultra", fr: "Michelob Ultra" }, price: 300, description: { es: "Cerveza ligera y suave.", en: "Light and smooth beer.", fr: "Bière légère et douce." }, badge: "", featured: false },
+      { id: "ci-4", menu: "drinks", category: { es: "Cervezas Internacionales", en: "Imported Beers", fr: "Bières Importées" }, name: { es: "Modelo Rubia", en: "Modelo Especial", fr: "Modelo Blonde" }, price: 300, description: { es: "Cerveza rubia estilo pilsner.", en: "Crisp pilsner-style lager.", fr: "Bière blonde façon pilsner." }, badge: "", featured: false },
+      { id: "ci-5", menu: "drinks", category: { es: "Cervezas Internacionales", en: "Imported Beers", fr: "Bières Importées" }, name: { es: "Negra Modelo", en: "Negra Modelo", fr: "Negra Modelo" }, price: 300, description: { es: "Cerveza oscura con notas tostadas.", en: "Dark beer with toasted notes.", fr: "Bière brune aux notes torréfiées." }, badge: "", featured: false },
+      { id: "ci-6", menu: "drinks", category: { es: "Cervezas Internacionales", en: "Imported Beers", fr: "Bières Importées" }, name: { es: "Erdinger Black", en: "Erdinger Black", fr: "Erdinger Black" }, price: 450, description: { es: "Cerveza de trigo oscura.", en: "Dark wheat beer.", fr: "Bière blanche brune." }, badge: "", featured: false },
+      { id: "ci-7", menu: "drinks", category: { es: "Cervezas Internacionales", en: "Imported Beers", fr: "Bières Importées" }, name: { es: "Erdinger Rubia", en: "Erdinger Weissbier", fr: "Erdinger Blonde" }, price: 450, description: { es: "Cerveza de trigo rubia.", en: "Classic blonde wheat beer.", fr: "Bière de blé blonde classique." }, badge: "", featured: false },
+      { id: "ci-8", menu: "drinks", category: { es: "Cervezas Internacionales", en: "Imported Beers", fr: "Bières Importées" }, name: { es: "1906 Rubia", en: "1906 Reserva Especial", fr: "1906 Blonde" }, price: 380, description: { es: "Cerveza especial con cuerpo y carácter.", en: "Special beer with body and character.", fr: "Bière spéciale de caractère." }, badge: "", featured: false },
+      { id: "ci-9", menu: "drinks", category: { es: "Cervezas Internacionales", en: "Imported Beers", fr: "Bières Importées" }, name: { es: "1906 Black", en: "1906 Black Coupage", fr: "1906 Black" }, price: 380, description: { es: "Cerveza negra intensa y aromática.", en: "Intense and aromatic dark beer.", fr: "Bière brune intense et aromatique." }, badge: "", featured: false },
+
+      // CAFETERÍA
+      { id: "cf-1", menu: "drinks", category: { es: "Cafetería", en: "Coffee Bar", fr: "Café & Bar Chaud" }, name: { es: "Espresso", en: "Espresso", fr: "Espresso" }, price: 80, description: { es: "Café expreso recién extraído.", en: "Freshly pulled espresso.", fr: "Espresso fraîchement extrait." }, badge: "", featured: false },
+      { id: "cf-2", menu: "drinks", category: { es: "Cafetería", en: "Coffee Bar", fr: "Café & Bar Chaud" }, name: { es: "Americano", en: "Americano", fr: "Américain" }, price: 100, description: { es: "Espresso suave con agua caliente.", en: "Smooth espresso diluted with hot water.", fr: "Espresso allongé à l'eau chaude." }, badge: "", featured: false },
+      { id: "cf-3", menu: "drinks", category: { es: "Cafetería", en: "Coffee Bar", fr: "Café & Bar Chaud" }, name: { es: "Cortadito", en: "Cortadito", fr: "Cortadito" }, price: 100, description: { es: "Espresso cortado con un toque de leche.", en: "Espresso cut with a splash of milk.", fr: "Espresso relevé d'une touche de lait." }, badge: "", featured: false },
+      { id: "cf-4", menu: "drinks", category: { es: "Cafetería", en: "Coffee Bar", fr: "Café & Bar Chaud" }, name: { es: "Café con Leche", en: "Café con Leche", fr: "Café au Lait" }, price: 150, description: { es: "Café con leche caliente y cremosa.", en: "Hot coffee with creamy milk.", fr: "Café au lait chaud et crémeux." }, badge: "", featured: false },
+      { id: "cf-5", menu: "drinks", category: { es: "Cafetería", en: "Coffee Bar", fr: "Café & Bar Chaud" }, name: { es: "Cappuccino", en: "Cappuccino", fr: "Cappuccino" }, price: 180, description: { es: "Espresso, leche vaporizada y espuma.", en: "Espresso, steamed milk, and foam.", fr: "Espresso, lait chaud et mousse onctueuse." }, badge: "", featured: false },
+      { id: "cf-6", menu: "drinks", category: { es: "Cafetería", en: "Coffee Bar", fr: "Café & Bar Chaud" }, name: { es: "Caramel Cappuccino", en: "Caramel Cappuccino", fr: "Cappuccino Caramel" }, price: 200, description: { es: "Cappuccino con un toque de caramelo.", en: "Cappuccino finished with caramel.", fr: "Cappuccino agrémenté d'une touche de caramel." }, badge: "", featured: false },
+      { id: "cf-7", menu: "drinks", category: { es: "Cafetería", en: "Coffee Bar", fr: "Café & Bar Chaud" }, name: { es: "Mochaccino", en: "Mochaccino", fr: "Mochaccino" }, price: 200, description: { es: "Café, chocolate y leche espumosa.", en: "Coffee, chocolate, and frothy milk.", fr: "Café, chocolat et lait moussant." }, badge: "", featured: false },
+
+      // BEBIDAS SIN ALCOHOL
+      { id: "sa-1", menu: "drinks", category: { es: "Bebidas sin Alcohol", en: "Soft Drinks & Water", fr: "Boissons sans Alcool" }, name: { es: "Coca-Cola", en: "Coca-Cola", fr: "Coca-Cola" }, price: 100, description: { es: "Refresco bien frío.", en: "Ice-cold soda.", fr: "Soda bien frais." }, badge: "Sin Alcohol", featured: false },
+      { id: "sa-2", menu: "drinks", category: { es: "Bebidas sin Alcohol", en: "Soft Drinks & Water", fr: "Boissons sans Alcool" }, name: { es: "Sprite", en: "Sprite", fr: "Sprite" }, price: 100, description: { es: "Refresco cítrico bien frío.", en: "Crisp lemon-lime soda.", fr: "Soda citron-citron vert bien frais." }, badge: "Sin Alcohol", featured: false },
+      { id: "sa-3", menu: "drinks", category: { es: "Bebidas sin Alcohol", en: "Soft Drinks & Water", fr: "Boissons sans Alcool" }, name: { es: "Coca-Cola Zero", en: "Coca-Cola Zero", fr: "Coca-Cola Zéro" }, price: 100, description: { es: "Sin azúcar y bien fría.", en: "Sugar-free and ice-cold.", fr: "Sans sucre et bien frais." }, badge: "Sin Alcohol", featured: false },
+      { id: "sa-4", menu: "drinks", category: { es: "Bebidas sin Alcohol", en: "Soft Drinks & Water", fr: "Boissons sans Alcool" }, name: { es: "Agua con Gas", en: "Sparkling Water", fr: "Eau Gazeuse" }, price: 110, description: { es: "Agua carbonatada refrescante.", en: "Refreshing carbonated water.", fr: "Eau pétillante rafraîchissante." }, badge: "Sin Alcohol", featured: false },
+      { id: "sa-5", menu: "drinks", category: { es: "Bebidas sin Alcohol", en: "Soft Drinks & Water", fr: "Boissons sans Alcool" }, name: { es: "Agua Tónica", en: "Tonic Water", fr: "Eau Tonique" }, price: 110, description: { es: "Tónica refrescante.", en: "Crisp tonic water.", fr: "Eau tonique rafraîchissante." }, badge: "Sin Alcohol", featured: false },
+      { id: "sa-6", menu: "drinks", category: { es: "Bebidas sin Alcohol", en: "Soft Drinks & Water", fr: "Boissons sans Alcool" }, name: { es: "Perrier", en: "Perrier", fr: "Perrier" }, price: 250, description: { es: "Agua mineral con gas importada.", en: "Imported sparkling mineral water.", fr: "Eau minérale gazeuse importée." }, badge: "Sin Alcohol", featured: false },
+      { id: "sa-7", menu: "drinks", category: { es: "Bebidas sin Alcohol", en: "Soft Drinks & Water", fr: "Boissons sans Alcool" }, name: { es: "San Pellegrino", en: "San Pellegrino", fr: "San Pellegrino" }, price: 250, description: { es: "Agua mineral con gas italiana.", en: "Italian sparkling mineral water.", fr: "Eau minérale gazeuse italienne." }, badge: "Sin Alcohol", featured: false },
+      { id: "sa-8", menu: "drinks", category: { es: "Bebidas sin Alcohol", en: "Soft Drinks & Water", fr: "Boissons sans Alcool" }, name: { es: "Red Bull", en: "Red Bull", fr: "Red Bull" }, price: 250, description: { es: "Bebida energética bien fría.", en: "Chilled energy drink.", fr: "Boisson énergisante bien fraîche." }, badge: "Sin Alcohol", featured: false },
+      { id: "sa-9", menu: "drinks", category: { es: "Bebidas sin Alcohol", en: "Soft Drinks & Water", fr: "Boissons sans Alcool" }, name: { es: "Clamato", en: "Clamato", fr: "Clamato" }, price: 200, description: { es: "Bebida condimentada de tomate y almeja.", en: "Seasoned tomato and clam drink.", fr: "Boisson assaisonnée tomate et palourde." }, badge: "Sin Alcohol", featured: false },
+
+      // JUGOS NATURALES Y BATIDOS
+      { id: "jn-1", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Jugo Natural de Chinola", en: "Fresh Passion Fruit Juice (Chinola)", fr: "Jus Frais de Fruit de la Passion" }, price: 180, description: { es: "Chinola natural recién exprimida.", en: "Freshly squeezed passion fruit.", fr: "Fruit de la passion fraîchement pressé." }, badge: "Sin Alcohol", featured: false },
+      { id: "jn-2", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Jugo Natural de Tamarindo", en: "Fresh Tamarind Juice", fr: "Jus Frais de Tamarin" }, price: 150, description: { es: "Refrescante jugo natural de tamarindo.", en: "Refreshing natural tamarind juice.", fr: "Jus naturel de tamarin rafraîchissant." }, badge: "Sin Alcohol", featured: false },
+      { id: "jn-3", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Jugo Natural de Piña", en: "Fresh Pineapple Juice", fr: "Jus Frais d'Ananas" }, price: 150, description: { es: "Piña tropical recién licuada.", en: "Freshly blended tropical pineapple.", fr: "Ananas tropical fraîchement mixé." }, badge: "Sin Alcohol", featured: false },
+      { id: "jn-4", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Limonada Natural", en: "Fresh Lemonade", fr: "Citronnade Fraîche" }, price: 180, description: { es: "Limón fresco natural.", en: "Freshly squeezed lemonade.", fr: "Citronnade fraîchement pressée." }, badge: "Sin Alcohol", featured: false },
+      { id: "jn-5", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Batido de Fresa", en: "Strawberry Smoothie", fr: "Smoothie Fraise" }, price: 200, description: { es: "Batido natural de fresa.", en: "Fresh strawberry smoothie.", fr: "Smoothie frais à la fraise." }, badge: "Sin Alcohol", featured: false },
+      { id: "jn-6", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Limonada Frozen", en: "Frozen Lemonade", fr: "Citronnade Glacée (Frozen)" }, price: 250, description: { es: "Limonada granizada refrescante.", en: "Refreshing frozen lemonade.", fr: "Citronnade glacée rafraîchissante." }, badge: "Sin Alcohol", featured: false },
+      { id: "jn-7", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Fresa Frozen", en: "Frozen Strawberry", fr: "Fraise Glacée (Frozen)" }, price: 250, description: { es: "Batido frozen de fresa.", en: "Frozen strawberry blend.", fr: "Smoothie glacé à la fraise." }, badge: "Sin Alcohol", featured: false },
+      { id: "jn-8", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Batido de Lechoza", en: "Papaya Smoothie (Lechoza)", fr: "Smoothie Papaye (Lechoza)" }, price: 250, description: { es: "Batido cremoso de lechoza fresca.", en: "Creamy fresh papaya smoothie.", fr: "Smoothie crémeux à la papaye fraîche." }, badge: "Sin Alcohol", featured: false },
+      { id: "jn-9", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Batido de Zapote", en: "Sapodilla Smoothie (Zapote)", fr: "Smoothie Sapotille (Zapote)" }, price: 250, description: { es: "Batido tradicional de zapote caribeño.", en: "Traditional Caribbean sapodilla smoothie.", fr: "Smoothie traditionnel de sapotille des Caraïbes." }, badge: "Sin Alcohol", featured: false },
+      { id: "jn-10", menu: "drinks", category: { es: "Jugos Naturales y Batidos", en: "Fresh Juices & Smoothies", fr: "Jus Frais & Smoothies" }, name: { es: "Batido de Guineo", en: "Banana Smoothie (Guineo)", fr: "Smoothie Banane (Guineo)" }, price: 200, description: { es: "Batido suave de guineo maduro.", en: "Smooth ripe banana smoothie.", fr: "Smoothie onctueux à la banane mûre." }, badge: "Sin Alcohol", featured: false }
+    ];
+
+    // =========================================================================
+    // PERSISTENCIA Y ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const STORAGE_KEY_MENU = "campo_kitchen_menu_v1";
+    const STORAGE_KEY_LANG = "campo_kitchen_lang_v1";
+    const STORAGE_KEY_PIN = "campo_kitchen_admin_pin_v1";
+    const SESSION_KEY_ADMIN = "campo_kitchen_admin_unlocked_v1";
+
+    function detectInitialLanguage() {
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      if (urlLang && ["es", "en", "fr"].includes(urlLang.toLowerCase())) {
+        return urlLang.toLowerCase();
+      }
+      const saved = localStorage.getItem(STORAGE_KEY_LANG);
+      if (saved && ["es", "en", "fr"].includes(saved)) {
+        return saved;
+      }
+      const nav = (navigator.language || "es").slice(0, 2).toLowerCase();
+      return ["es", "en", "fr"].includes(nav) ? nav : "es";
+    }
+
+    function loadMenuItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_MENU);
+        if (!raw) return structuredClone(DEFAULT_MENU_ITEMS);
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {}
+      return structuredClone(DEFAULT_MENU_ITEMS);
+    }
+
+    function saveMenuItems(items) {
+      localStorage.setItem(STORAGE_KEY_MENU, JSON.stringify(items));
+    }
+
+    function getAdminPin() {
+      return localStorage.getItem(STORAGE_KEY_PIN) || RESTAURANT_CONFIG.defaultAdminPin;
+    }
+
+    function setAdminPin(newPin) {
+      localStorage.setItem(STORAGE_KEY_PIN, newPin);
+    }
+
+    function isAdminUnlocked() {
+      return sessionStorage.getItem(SESSION_KEY_ADMIN) === "true";
+    }
+
+    function setAdminUnlocked(unlocked) {
+      if (unlocked) {
+        sessionStorage.setItem(SESSION_KEY_ADMIN, "true");
+      } else {
+        sessionStorage.removeItem(SESSION_KEY_ADMIN);
+      }
+      updateAdminLockUI();
+    }
+
+    let currentLang = detectInitialLanguage();
+    let menuItems = loadMenuItems();
+    let activeMenu = "food";
+    let activeCategory = "all";
+    let onlyFeatured = false;
+    let searchQuery = "";
+    let cart = {};
+    let pendingAdminAction = null;
+
+    function t() {
+      return I18N[currentLang] || I18N.es;
+    }
+
+    function localizeText(field, fallback = "") {
+      if (!field) return fallback;
+      if (typeof field === "string") return field;
+      return field[currentLang] || field.es || field.en || field.fr || fallback;
+    }
+
+    function formatPrice(amount) {
+      const numeric = Number(amount) || 0;
+      return `${RESTAURANT_CONFIG.currency}${numeric.toLocaleString("en-US")}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 2400);
+    }
+
+    // =========================================================================
+    // ACTUALIZACIÓN DE IDIOMA EN TODA LA INTERFAZ
+    // =========================================================================
+    function applyLanguage(lang) {
+      if (!["es", "en", "fr"].includes(lang)) return;
+      currentLang = lang;
+      localStorage.setItem(STORAGE_KEY_LANG, lang);
+      document.documentElement.lang = lang;
+
+      const dict = t();
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.className = `lang-btn px-2 sm:px-2.5 py-1 rounded-lg transition cursor-pointer ${
+          active
+            ? "bg-amber-500 text-wood-950 font-bold shadow-xs"
+            : "text-stone-300 hover:text-amber-200"
+        }`;
+      });
+
+      document.getElementById("hero-subtitle").textContent = dict.subtitle;
+      document.getElementById("hero-tagline").textContent = dict.tagline;
+      document.getElementById("footer-tagline").textContent = dict.tagline;
+      document.getElementById("footer-location").textContent = dict.locationFull;
+      document.getElementById("footer-prices-note").textContent = dict.footerPricesNote;
+      document.getElementById("footer-admin-btn").textContent = dict.footerAdminBtn;
+      document.getElementById("footer-qr-btn").textContent = dict.footerQrBtn;
+
+      document.getElementById("switch-food-eyebrow").textContent = dict.switchFoodEyebrow;
+      document.getElementById("switch-food-title").textContent = dict.switchFoodTitle;
+      document.getElementById("switch-drinks-eyebrow").textContent = dict.switchDrinksEyebrow;
+      document.getElementById("switch-drinks-title").textContent = dict.switchDrinksTitle;
+
+      document.getElementById("search-input").placeholder = dict.searchPlaceholder;
+      document.getElementById("clear-search").setAttribute("aria-label", dict.clearSearchAria);
+      document.getElementById("featured-btn-label").textContent = dict.featuredBtn;
+
+      document.getElementById("hero-qr-label").textContent = dict.qrBtnHero;
+      document.getElementById("sticky-qr-label").textContent = dict.qrBtnSticky;
+      document.getElementById("sticky-order-label").textContent = dict.orderBtnSticky;
+
+      document.getElementById("admin-auth-title").textContent = dict.adminAuthTitle;
+      document.getElementById("admin-auth-subtitle").textContent = dict.adminAuthSubtitle;
+      document.getElementById("admin-pin-label").textContent = dict.adminPinLabel;
+      document.getElementById("admin-pin-error").textContent = dict.adminPinError;
+      document.getElementById("admin-default-pin-hint").innerHTML = dict.adminDefaultPinHint(getAdminPin());
+      document.getElementById("admin-unlock-btn").textContent = dict.adminUnlockBtn;
+
+      document.getElementById("bar-order-title").textContent = dict.barTitle;
+      document.getElementById("bar-total-label").textContent = dict.barSubtotal;
+      document.getElementById("bar-view-order").textContent = dict.barViewOrder;
+
+      document.getElementById("cart-modal-title").textContent = dict.cartTitle;
+      document.getElementById("cart-modal-subtitle").textContent = dict.cartSubtitle;
+      document.getElementById("label-table").textContent = dict.labelTable;
+      document.getElementById("order-table").placeholder = dict.placeholderTable;
+      document.getElementById("label-notes").textContent = dict.labelNotes;
+      document.getElementById("order-notes").placeholder = dict.placeholderNotes;
+      document.getElementById("cart-subtotal-label").textContent = dict.cartSubtotalLabel;
+      document.getElementById("cart-weight-note").textContent = dict.cartWeightNote;
+      document.getElementById("copy-order-label").textContent = dict.copyBtn;
+      document.getElementById("send-whatsapp-btn").lastElementChild.textContent = dict.sendWhatsappBtn;
+      document.getElementById("clear-cart-btn").textContent = dict.clearCartBtn;
+
+      document.getElementById("qr-modal-title").textContent = dict.qrModalTitle;
+      document.getElementById("qr-modal-subtitle").textContent = dict.qrModalSubtitle;
+      document.getElementById("qr-url-label").textContent = dict.qrUrlLabel;
+      document.getElementById("qr-url-hint").textContent = dict.qrUrlHint;
+      document.getElementById("qr-card-location").textContent = dict.qrCardLocation;
+      document.getElementById("qr-card-scan-text").textContent = dict.qrScanText;
+      document.getElementById("download-qr-label").textContent = dict.downloadQrBtn;
+      document.getElementById("copy-link-label").textContent = dict.copyLinkBtn;
+
+      document.getElementById("admin-badge-text").textContent = dict.adminActiveBadge;
+      document.getElementById("admin-modal-title").textContent = dict.adminTitle;
+      document.getElementById("admin-modal-subtitle").textContent = dict.adminSubtitle;
+      document.getElementById("change-pin-btn").textContent = dict.adminChangePinBtn;
+      document.getElementById("export-menu-btn").textContent = dict.adminExport;
+      document.getElementById("import-menu-label").textContent = dict.adminImport;
+      document.getElementById("reset-menu-btn").textContent = dict.adminReset;
+      document.getElementById("lock-admin-btn").textContent = dict.adminLockBtn;
+      document.getElementById("admin-cancel-edit").textContent = dict.adminCancelEdit;
+      document.getElementById("form-label-menu").textContent = dict.adminLabelMenu;
+      document.getElementById("form-label-category").textContent = dict.adminLabelCategory;
+      document.getElementById("form-label-price").textContent = dict.adminLabelPrice;
+      document.getElementById("form-label-badge").textContent = dict.adminLabelBadge;
+      document.getElementById("form-label-featured").textContent = dict.adminLabelFeatured;
+      document.getElementById("form-label-per-lb").textContent = dict.adminLabelPerLb;
+      document.getElementById("save-dish-btn").textContent = dict.adminSaveBtn;
+      document.getElementById("admin-quick-list-title").textContent = dict.adminQuickListTitle;
+      document.getElementById("admin-filter-search").placeholder = dict.adminFilterSearchPlaceholder;
+
+      updateAdminLockUI();
+      populateAdminSelects();
+      renderMenuSwitchButtons();
+      renderCategoryTabs();
+      renderMenu();
+      renderCart();
+      if (!document.getElementById("admin-modal").classList.contains("hidden")) {
+        renderAdminList();
+      }
+    }
+
+    function updateAdminLockUI() {
+      const dict = t();
+      const unlocked = isAdminUnlocked();
+      const label = unlocked ? `${dict.adminBtn} (${dict.adminActiveBadge})` : dict.adminBtn;
+      document.getElementById("hero-admin-label").textContent = label;
+      document.getElementById("sticky-admin-label").textContent = dict.adminBtn;
+
+      const lockSvg = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />`;
+      const unlockSvg = `<path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />`;
+      document.getElementById("hero-admin-icon").innerHTML = unlocked ? unlockSvg : lockSvg;
+      document.getElementById("sticky-admin-icon").innerHTML = unlocked ? unlockSvg : lockSvg;
+    }
+
+    // =========================================================================
+    // CONTROL DE ACCESO ADMINISTRADOR POR PIN
+    // =========================================================================
+    function requestAdminAccess(onAuthorized) {
+      if (isAdminUnlocked()) {
+        onAuthorized();
+        return;
+      }
+      pendingAdminAction = onAuthorized;
+      openAdminAuthModal();
+    }
+
+    function openAdminAuthModal() {
+      const dict = t();
+      document.getElementById("admin-default-pin-hint").innerHTML = dict.adminDefaultPinHint(getAdminPin());
+      document.getElementById("admin-pin-error").classList.add("hidden");
+      const input = document.getElementById("admin-pin-input");
+      input.value = "";
+      document.getElementById("admin-auth-modal").classList.remove("hidden");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById("admin-auth-modal").classList.add("hidden");
+      document.getElementById("admin-pin-error").classList.add("hidden");
+      document.getElementById("admin-pin-input").value = "";
+    }
+
+    function setupAdminAuthEvents() {
+      document.getElementById("open-admin-hero").addEventListener("click", () => {
+        requestAdminAccess(() => openAdminModal());
+      });
+      document.getElementById("open-admin-sticky").addEventListener("click", () => {
+        requestAdminAccess(() => openAdminModal());
+      });
+      document.getElementById("footer-admin-btn").addEventListener("click", () => {
+        requestAdminAccess(() => openAdminModal());
+      });
+
+      document.getElementById("close-admin-auth-btn").addEventListener("click", () => {
+        pendingAdminAction = null;
+        closeAdminAuthModal();
+      });
+      document.getElementById("admin-auth-backdrop").addEventListener("click", () => {
+        pendingAdminAction = null;
+        closeAdminAuthModal();
+      });
+
+      document.getElementById("admin-pin-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = document.getElementById("admin-pin-input").value.trim();
+        if (entered === getAdminPin()) {
+          setAdminUnlocked(true);
+          closeAdminAuthModal();
+          const action = pendingAdminAction;
+          pendingAdminAction = null;
+          if (typeof action === "function") {
+            action();
+          } else {
+            openAdminModal();
+          }
+        } else {
+          document.getElementById("admin-pin-error").classList.remove("hidden");
+          document.getElementById("admin-pin-input").select();
+        }
+      });
+
+      document.getElementById("change-pin-btn").addEventListener("click", () => {
+        if (!isAdminUnlocked()) return;
+        const dict = t();
+        const nextPin = prompt(dict.adminNewPinPrompt, getAdminPin());
+        if (nextPin === null) return;
+        const trimmed = nextPin.trim();
+        if (trimmed.length < 4) {
+          showToast(dict.adminPinShortToast);
+          return;
+        }
+        setAdminPin(trimmed);
+        showToast(dict.adminPinChangedToast);
+      });
+
+      document.getElementById("lock-admin-btn").addEventListener("click", () => {
+        setAdminUnlocked(false);
+        closeAdminModal();
+        showToast(t().adminLockedToast);
+      });
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL MENÚ PÚBLICO
+    // =========================================================================
+    function renderMenuSwitchButtons() {
+      const foodCount = menuItems.filter((i) => i.menu === "food").length;
+      const drinksCount = menuItems.filter((i) => i.menu === "drinks").length;
+      document.getElementById("switch-food-count").textContent = foodCount;
+      document.getElementById("switch-drinks-count").textContent = drinksCount;
+
+      document.querySelectorAll(".menu-switch-btn").forEach((btn) => {
+        const isActive = btn.dataset.menuSwitch === activeMenu;
+        btn.className = `menu-switch-btn group flex items-center justify-between p-4 rounded-2xl border text-left transition cursor-pointer ${
+          isActive
+            ? "bg-amber-500 text-wood-950 border-amber-400 shadow-lg shadow-amber-500/20"
+            : "wood-card text-stone-100 hover:border-amber-400/50"
+        }`;
+      });
+    }
+
+    function getCategoriesForMenu(menuKey) {
+      const seen = new Map();
+      menuItems
+        .filter((item) => item.menu === menuKey)
+        .forEach((item) => {
+          const esKey = item.category?.es || localizeText(item.category);
+          if (!seen.has(esKey)) {
+            seen.set(esKey, localizeText(item.category));
+          }
+        });
+      return Array.from(seen.entries()).map(([key, label]) => ({ key, label }));
+    }
+
+    function renderCategoryTabs() {
+      const dict = t();
+      const tabsEl = document.getElementById("category-tabs");
+      const cats = getCategoriesForMenu(activeMenu);
+
+      if (activeCategory !== "all" && !cats.some((c) => c.key === activeCategory)) {
+        activeCategory = "all";
+      }
+
+      const allTabs = [{ key: "all", label: dict.allCategory }, ...cats];
+      tabsEl.innerHTML = allTabs
+        .map((cat) => {
+          const isActive = activeCategory === cat.key;
+          return `
+            <button type="button" data-category="${escapeAttr(cat.key)}" class="cat-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
+              isActive
+                ? "bg-amber-500 text-wood-950 font-semibold shadow-sm"
+                : "bg-wood-950/75 text-stone-200 hover:text-amber-200 hover:bg-wood-800 border border-amber-500/20"
+            }">
+              ${escapeHtml(cat.label)}
+            </button>
+          `;
+        })
+        .join("");
+
+      tabsEl.querySelectorAll(".cat-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          renderCategoryTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function getBadgeStyle(badge) {
+      switch (badge) {
+        case "Especialidad":
+          return "bg-amber-500/15 text-amber-300 border-amber-400/35";
+        case "Sabor RD":
+          return "bg-sky-500/15 text-sky-300 border-sky-400/30";
+        case "Fusión":
+          return "bg-purple-500/15 text-purple-300 border-purple-400/30";
+        case "Del Mar":
+          return "bg-cyan-500/15 text-cyan-300 border-cyan-400/30";
+        case "Vegetariano":
+          return "bg-emerald-500/15 text-emerald-300 border-emerald-400/30";
+        case "Compartir":
+          return "bg-orange-500/15 text-orange-300 border-orange-400/30";
+        case "Sin Alcohol":
+          return "bg-teal-500/15 text-teal-300 border-teal-400/30";
+        default:
+          return "bg-wood-800 text-stone-300 border-amber-500/20";
+      }
+    }
+
+    function getFilteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return menuItems.filter((item) => {
+        const matchesMenu = q ? true : item.menu === activeMenu;
+        const itemCatKey = item.category?.es || localizeText(item.category);
+        const matchesCategory = q || activeCategory === "all" ? true : itemCatKey === activeCategory;
+        const matchesFeatured = onlyFeatured ? Boolean(item.featured) : true;
+
+        const name = localizeText(item.name).toLowerCase();
+        const desc = localizeText(item.description).toLowerCase();
+        const cat = localizeText(item.category).toLowerCase();
+        const badgeLabel = (t().badges[item.badge] || item.badge || "").toLowerCase();
+
+        const matchesSearch = !q || name.includes(q) || desc.includes(q) || cat.includes(q) || badgeLabel.includes(q);
+        return matchesMenu && matchesCategory && matchesFeatured && matchesSearch;
+      });
+    }
+
+    function renderMenu() {
+      const dict = t();
+      const container = document.getElementById("menu-container");
+      const items = getFilteredItems();
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 px-4 rounded-2xl wood-panel border">
+            <p class="font-serif text-xl text-stone-200 mb-2">${escapeHtml(dict.emptyTitle)}</p>
+            <p class="text-sm text-stone-400 mb-5">${escapeHtml(dict.emptyDesc)}</p>
+            <button id="reset-filters-btn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-wood-950 font-semibold text-sm transition cursor-pointer">
+              ${escapeHtml(dict.resetFiltersBtn)}
+            </button>
+          </div>
+        `;
+        document.getElementById("reset-filters-btn")?.addEventListener("click", () => {
+          searchQuery = "";
+          document.getElementById("search-input").value = "";
+          document.getElementById("clear-search").classList.add("hidden");
+          activeCategory = "all";
+          onlyFeatured = false;
+          updateFeaturedButtonUI();
+          renderCategoryTabs();
+          renderMenu();
+        });
+        return;
+      }
+
+      const grouped = new Map();
+      items.forEach((item) => {
+        const catLabel = localizeText(item.category);
+        if (!grouped.has(catLabel)) grouped.set(catLabel, []);
+        grouped.get(catLabel).push(item);
+      });
+
+      let html = "";
+      if (!searchQuery.trim() && activeCategory === "all" && !onlyFeatured) {
+        const featuredItems = menuItems.filter((i) => i.menu === activeMenu && i.featured);
+        if (featuredItems.length > 0) {
+          html += `
+            <section class="space-y-4">
+              <div class="flex items-end justify-between border-b border-amber-500/20 pb-3">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">${escapeHtml(dict.featuredSectionSubtitle)}</span>
+                  <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-100 mt-0.5">${escapeHtml(dict.featuredSectionTitle)}</h2>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${featuredItems.map((item) => renderMenuCard(item, true)).join("")}
+              </div>
+            </section>
+          `;
+        }
+      }
+
+      grouped.forEach((catItems, catLabel) => {
+        html += `
+          <section class="space-y-4 scroll-mt-28">
+            <div class="flex items-baseline justify-between border-b border-amber-500/20 pb-2.5">
+              <h2 class="font-serif text-2xl font-bold text-stone-100">${escapeHtml(catLabel)}</h2>
+              <span class="text-xs text-amber-200/70 font-medium">${catItems.length}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${catItems.map((item) => renderMenuCard(item, false)).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      container.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          addToCart(btn.dataset.id);
+        });
+      });
+    }
+
+    function renderMenuCard(item, isHighlight) {
+      const dict = t();
+      const qtyInCart = cart[item.id]?.qty || 0;
+      const name = localizeText(item.name);
+      const desc = localizeText(item.description);
+      const badgeLabel = dict.badges[item.badge] || item.badge;
+      const unitLabel = item.perLb ? ` <span class="text-xs font-normal text-amber-200/75">/ ${escapeHtml(dict.perLb)}</span>` : "";
+
+      return `
+        <article class="wood-card rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-4 transition ${
+          isHighlight ? "ring-1 ring-amber-400/20" : ""
+        }">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${
+                    badgeLabel
+                      ? `<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${getBadgeStyle(item.badge)}">${escapeHtml(badgeLabel)}</span>`
+                      : ""
+                  }
+                  ${
+                    searchQuery.trim()
+                      ? `<span class="text-[11px] text-amber-200/70">${escapeHtml(localizeText(item.category))}</span>`
+                      : ""
+                  }
+                </div>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-100 leading-snug">${escapeHtml(name)}</h3>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-base sm:text-lg font-bold text-amber-400">${formatPrice(item.price)}</span>${unitLabel}
+              </div>
+            </div>
+            ${desc ? `<p class="text-xs sm:text-sm text-stone-300/90 leading-relaxed">${escapeHtml(desc)}</p>` : ""}
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-amber-500/15">
+            <span class="text-xs text-amber-200/75 font-medium">${qtyInCart > 0 ? `${qtyInCart} × ${escapeHtml(dict.orderBtnSticky)}` : ""}</span>
+            <button type="button" data-id="${escapeAttr(item.id)}" class="add-to-cart-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-wood-950 border border-amber-400/35 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>${escapeHtml(dict.addBtn)}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // CARRITO DE SELECCIÓN Y ENVÍO POR WHATSAPP
+    // =========================================================================
+    function addToCart(itemId) {
+      const item = menuItems.find((m) => m.id === itemId);
+      if (!item) return;
+      if (!cart[itemId]) {
+        cart[itemId] = { item, qty: 0 };
+      }
+      cart[itemId].item = item;
+      cart[itemId].qty += 1;
+      renderCart();
+      renderMenu();
+      showToast(t().addedToast(localizeText(item.name)));
+    }
+
+    function updateCartQty(itemId, delta) {
+      if (!cart[itemId]) return;
+      cart[itemId].qty += delta;
+      if (cart[itemId].qty <= 0) {
+        delete cart[itemId];
+      }
+      renderCart();
+      renderMenu();
+    }
+
+    function renderCart() {
+      const dict = t();
+      const entries = Object.values(cart);
+      const totalCount = entries.reduce((sum, e) => sum + e.qty, 0);
+      const subtotal = entries.reduce((sum, e) => sum + (Number(e.item.price) || 0) * e.qty, 0);
+
+      document.getElementById("sticky-cart-count").textContent = totalCount;
+      document.getElementById("bar-item-count").textContent = totalCount;
+      document.getElementById("bar-total-amount").textContent = formatPrice(subtotal);
+      document.getElementById("cart-subtotal-value").textContent = formatPrice(subtotal);
+
+      const floatingBar = document.getElementById("floating-cart-bar");
+      if (totalCount > 0) {
+        floatingBar.classList.remove("opacity-0", "translate-y-6", "pointer-events-none");
+        floatingBar.classList.add("opacity-100", "translate-y-0");
+      } else {
+        floatingBar.classList.add("opacity-0", "translate-y-6", "pointer-events-none");
+        floatingBar.classList.remove("opacity-100", "translate-y-0");
+      }
+
+      const listEl = document.getElementById("cart-items-list");
+      if (entries.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <p class="font-serif text-lg text-stone-200 mb-1">${escapeHtml(dict.cartEmptyTitle)}</p>
+            <p class="text-xs text-stone-400">${escapeHtml(dict.cartEmptyDesc)}</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = entries
+        .map(({ item, qty }) => {
+          const name = localizeText(item.name);
+          const unit = item.perLb ? ` / ${dict.perLb}` : "";
+          return `
+            <div class="p-3.5 rounded-xl bg-wood-950/75 border border-amber-500/20 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h4 class="text-sm font-semibold text-stone-100 truncate">${escapeHtml(name)}</h4>
+                <p class="text-xs text-amber-300 font-medium">${formatPrice(item.price * qty)} <span class="text-stone-400">(${formatPrice(item.price)}${escapeHtml(unit)})</span></p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-cart-dec="${escapeAttr(item.id)}" class="w-7 h-7 rounded-lg bg-wood-800 hover:bg-wood-700 text-stone-100 font-bold text-sm flex items-center justify-center cursor-pointer">−</button>
+                <span class="w-6 text-center text-xs font-bold text-stone-100">${qty}</span>
+                <button type="button" data-cart-inc="${escapeAttr(item.id)}" class="w-7 h-7 rounded-lg bg-amber-500 hover:bg-amber-400 text-wood-950 font-bold text-sm flex items-center justify-center cursor-pointer">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-cart-dec]").forEach((btn) => {
+        btn.addEventListener("click", () => updateCartQty(btn.dataset.cartDec, -1));
+      });
+      listEl.querySelectorAll("[data-cart-inc]").forEach((btn) => {
+        btn.addEventListener("click", () => updateCartQty(btn.dataset.cartInc, 1));
+      });
+    }
+
+    function buildOrderMessage() {
+      const dict = t();
+      const entries = Object.values(cart);
+      const table = document.getElementById("order-table").value.trim();
+      const notes = document.getElementById("order-notes").value.trim();
+      const subtotal = entries.reduce((sum, e) => sum + (Number(e.item.price) || 0) * e.qty, 0);
+
+      const lines = [dict.waHeader];
+      if (table) lines.push(dict.waTable(table));
+      if (notes) lines.push(dict.waNotes(notes));
+      lines.push("");
+
+      entries.forEach(({ item, qty }) => {
+        const unit = item.perLb ? ` / ${dict.perLb}` : "";
+        lines.push(dict.waItemLine(qty, localizeText(item.name), formatPrice(item.price * qty), unit));
+      });
+
+      lines.push("");
+      lines.push(dict.waEstimatedTotal(formatPrice(subtotal)));
+      if (entries.some((e) => e.item.perLb)) {
+        lines.push(dict.waWeightDisclaimer);
+      }
+      return lines.join("
+");
+    }
+
+    function openCartModal() {
+      document.getElementById("cart-modal").classList.remove("hidden");
+    }
+
+    function closeCartModal() {
+      document.getElementById("cart-modal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // GESTOR / EDITOR DEL MENÚ (PROTEGIDO POR SESIÓN DE ADMINISTRADOR)
+    // =========================================================================
+    function openAdminModal() {
+      if (!isAdminUnlocked()) {
+        openAdminAuthModal();
+        return;
+      }
+      populateAdminSelects();
+      renderAdminList();
+      document.getElementById("admin-modal").classList.remove("hidden");
+    }
+
+    function closeAdminModal() {
+      resetDishForm();
+      document.getElementById("admin-modal").classList.add("hidden");
+    }
+
+    function populateAdminSelects() {
+      const dict = t();
+      const menuSelect = document.getElementById("dish-menu-type");
+      const currentMenuVal = menuSelect.value || activeMenu || "food";
+      menuSelect.innerHTML = `
+        <option value="food">${escapeHtml(dict.adminMenuFood)}</option>
+        <option value="drinks">${escapeHtml(dict.adminMenuDrinks)}</option>
+      `;
+      menuSelect.value = currentMenuVal;
+
+      populateCategorySelectForMenu(currentMenuVal);
+
+      const badgeSelect = document.getElementById("dish-badge");
+      const currentBadge = badgeSelect.value || "";
+      badgeSelect.innerHTML = Object.entries(dict.badges)
+        .map(([val, label]) => `<option value="${escapeAttr(val)}">${escapeHtml(label)}</option>`)
+        .join("");
+      badgeSelect.value = currentBadge;
+
+      const filterMenuSelect = document.getElementById("admin-filter-menu");
+      const currentFilter = filterMenuSelect.value || "all";
+      filterMenuSelect.innerHTML = `
+        <option value="all">${escapeHtml(dict.adminFilterAllMenus)}</option>
+        <option value="food">${escapeHtml(dict.adminMenuFood)}</option>
+        <option value="drinks">${escapeHtml(dict.adminMenuDrinks)}</option>
+      `;
+      filterMenuSelect.value = currentFilter;
+
+      if (!document.getElementById("editing-dish-id").value) {
+        document.getElementById("dish-form-title").textContent = dict.adminFormAddTitle;
+      }
+    }
+
+    function populateCategorySelectForMenu(menuKey, selectedEsCat = "") {
+      const catSelect = document.getElementById("dish-category");
+      const cats = getCategoriesForMenu(menuKey);
+      catSelect.innerHTML = cats
+        .map((c) => `<option value="${escapeAttr(c.key)}">${escapeHtml(c.label)}</option>`)
+        .join("");
+      if (selectedEsCat && cats.some((c) => c.key === selectedEsCat)) {
+        catSelect.value = selectedEsCat;
+      }
+    }
+
+    function resetDishForm() {
+      document.getElementById("editing-dish-id").value = "";
+      document.getElementById("dish-form-title").textContent = t().adminFormAddTitle;
+      document.getElementById("cancel-edit-dish-btn").classList.add("hidden");
+      document.getElementById("dish-price").value = "";
+      document.getElementById("dish-name-es").value = "";
+      document.getElementById("dish-desc-es").value = "";
+      document.getElementById("dish-name-en").value = "";
+      document.getElementById("dish-desc-en").value = "";
+      document.getElementById("dish-name-fr").value = "";
+      document.getElementById("dish-desc-fr").value = "";
+      document.getElementById("dish-badge").value = "";
+      document.getElementById("dish-featured").checked = false;
+      document.getElementById("dish-per-lb").checked = false;
+    }
+
+    function startEditDish(id) {
+      if (!isAdminUnlocked()) {
+        openAdminAuthModal();
+        return;
+      }
+      const item = menuItems.find((m) => m.id === id);
+      if (!item) return;
+
+      document.getElementById("editing-dish-id").value = item.id;
+      document.getElementById("dish-form-title").textContent = t().adminFormEditTitle;
+      document.getElementById("cancel-edit-dish-btn").classList.remove("hidden");
+
+      const menuSelect = document.getElementById("dish-menu-type");
+      menuSelect.value = item.menu;
+      const esCat = item.category?.es || localizeText(item.category);
+      populateCategorySelectForMenu(item.menu, esCat);
+
+      document.getElementById("dish-price").value = item.price;
+      document.getElementById("dish-badge").value = item.badge || "";
+      document.getElementById("dish-featured").checked = Boolean(item.featured);
+      document.getElementById("dish-per-lb").checked = Boolean(item.perLb);
+
+      document.getElementById("dish-name-es").value = item.name?.es || "";
+      document.getElementById("dish-desc-es").value = item.description?.es || "";
+      document.getElementById("dish-name-en").value = item.name?.en || "";
+      document.getElementById("dish-desc-en").value = item.description?.en || "";
+      document.getElementById("dish-name-fr").value = item.name?.fr || "";
+      document.getElementById("dish-desc-fr").value = item.description?.fr || "";
+
+      document.getElementById("dish-name-es").focus();
+    }
+
+    function renderAdminList() {
+      if (!isAdminUnlocked()) return;
+      const dict = t();
+      const listEl = document.getElementById("admin-items-list");
+      const menuFilter = document.getElementById("admin-filter-menu").value || "all";
+      const q = (document.getElementById("admin-filter-search").value || "").trim().toLowerCase();
+
+      const filtered = menuItems.filter((item) => {
+        const matchesMenu = menuFilter === "all" || item.menu === menuFilter;
+        const nameEs = (item.name?.es || "").toLowerCase();
+        const nameEn = (item.name?.en || "").toLowerCase();
+        const nameFr = (item.name?.fr || "").toLowerCase();
+        const matchesSearch = !q || nameEs.includes(q) || nameEn.includes(q) || nameFr.includes(q);
+        return matchesMenu && matchesSearch;
+      });
+
+      listEl.innerHTML = filtered
+        .map((item) => {
+          const displayName = localizeText(item.name);
+          const displayCat = localizeText(item.category);
+          return `
+            <div class="p-3 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-wood-900/50">
+              <div class="min-w-0">
+                <p class="text-sm font-semibold text-stone-100 truncate">${escapeHtml(displayName)}</p>
+                <p class="text-[11px] text-amber-200/70">${item.menu === "food" ? escapeHtml(dict.adminMenuFood) : escapeHtml(dict.adminMenuDrinks)} · ${escapeHtml(displayCat)}</p>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs text-amber-300 font-semibold">${RESTAURANT_CONFIG.currency}</span>
+                <input type="number" min="0" step="10" data-quick-price-id="${escapeAttr(item.id)}" value="${Number(item.price) || 0}" class="w-24 px-2.5 py-1 rounded-lg bg-wood-900 border border-amber-500/30 text-xs font-bold text-stone-100 focus:outline-none focus:border-amber-400" aria-label="Precio de ${escapeAttr(displayName)}" />
+                <button type="button" data-admin-edit="${escapeAttr(item.id)}" class="px-2.5 py-1 rounded-lg bg-wood-800 hover:bg-wood-700 text-amber-200 border border-amber-500/25 text-xs font-medium transition cursor-pointer">
+                  ${escapeHtml(dict.adminEditBtn)}
+                </button>
+                <button type="button" data-admin-delete="${escapeAttr(item.id)}" class="px-2.5 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-rose-200 border border-rose-500/30 text-xs font-medium transition cursor-pointer">
+                  ${escapeHtml(dict.adminDeleteBtn)}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-quick-price-id]").forEach((input) => {
+        input.addEventListener("change", () => {
+          if (!isAdminUnlocked()) {
+            openAdminAuthModal();
+            return;
+          }
+          const id = input.dataset.quickPriceId;
+          const nextPrice = Math.max(0, Number(input.value) || 0);
+          input.value = nextPrice;
+          const target = menuItems.find((m) => m.id === id);
+          if (!target) return;
+          target.price = nextPrice;
+          saveMenuItems(menuItems);
+          if (cart[id]) cart[id].item.price = nextPrice;
+          renderMenu();
+          renderCart();
+          showToast(t().adminPriceUpdatedToast(localizeText(target.name)));
+        });
+      });
+
+      listEl.querySelectorAll("[data-admin-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => startEditDish(btn.dataset.adminEdit));
+      });
+
+      listEl.querySelectorAll("[data-admin-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!isAdminUnlocked()) {
+            openAdminAuthModal();
+            return;
+          }
+          const id = btn.dataset.adminDelete;
+          const target = menuItems.find((m) => m.id === id);
+          if (!target) return;
+          if (!confirm(t().adminDeleteConfirm(localizeText(target.name)))) return;
+          menuItems = menuItems.filter((m) => m.id !== id);
+          delete cart[id];
+          saveMenuItems(menuItems);
+          renderMenuSwitchButtons();
+          renderCategoryTabs();
+          renderMenu();
+          renderCart();
+          renderAdminList();
+          showToast(t().adminDeletedToast);
+        });
+      });
+    }
+
+    function setupAdminFormEvents() {
+      document.getElementById("dish-menu-type").addEventListener("change", (e) => {
+        populateCategorySelectForMenu(e.target.value);
+      });
+
+      document.getElementById("cancel-edit-dish-btn").addEventListener("click", resetDishForm);
+
+      document.getElementById("dish-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!isAdminUnlocked()) {
+          openAdminAuthModal();
+          return;
+        }
+        const dict = t();
+        const editingId = document.getElementById("editing-dish-id").value;
+        const menuVal = document.getElementById("dish-menu-type").value;
+        const selectedEsCat = document.getElementById("dish-category").value;
+        const priceVal = Math.max(0, Number(document.getElementById("dish-price").value) || 0);
+        const badgeVal = document.getElementById("dish-badge").value;
+        const featuredVal = document.getElementById("dish-featured").checked;
+        const perLbVal = document.getElementById("dish-per-lb").checked;
+
+        const nameEs = document.getElementById("dish-name-es").value.trim();
+        const descEs = document.getElementById("dish-desc-es").value.trim();
+        const nameEn = document.getElementById("dish-name-en").value.trim() || nameEs;
+        const descEn = document.getElementById("dish-desc-en").value.trim() || descEs;
+        const nameFr = document.getElementById("dish-name-fr").value.trim() || nameEs;
+        const descFr = document.getElementById("dish-desc-fr").value.trim() || descEs;
+
+        const sampleCatObj = menuItems.find(
+          (m) => m.menu === menuVal && (m.category?.es || localizeText(m.category)) === selectedEsCat
+        )?.category;
+
+        const categoryObj = sampleCatObj
+          ? { ...sampleCatObj }
+          : { es: selectedEsCat, en: selectedEsCat, fr: selectedEsCat };
+
+        if (editingId) {
+          const idx = menuItems.findIndex((m) => m.id === editingId);
+          if (idx !== -1) {
+            menuItems[idx] = {
+              ...menuItems[idx],
+              menu: menuVal,
+              category: categoryObj,
+              price: priceVal,
+              badge: badgeVal,
+              featured: featuredVal,
+              perLb: perLbVal,
+              name: { es: nameEs, en: nameEn, fr: nameFr },
+              description: { es: descEs, en: descEn, fr: descFr }
+            };
+            if (cart[editingId]) cart[editingId].item = menuItems[idx];
+          }
+        } else {
+          const newItem = {
+            id: `custom-${Date.now()}`,
+            menu: menuVal,
+            category: categoryObj,
+            price: priceVal,
+            badge: badgeVal,
+            featured: featuredVal,
+            perLb: perLbVal,
+            name: { es: nameEs, en: nameEn, fr: nameFr },
+            description: { es: descEs, en: descEn, fr: descFr }
+          };
+          menuItems.unshift(newItem);
+        }
+
+        saveMenuItems(menuItems);
+        resetDishForm();
+        renderMenuSwitchButtons();
+        renderCategoryTabs();
+        renderMenu();
+        renderCart();
+        renderAdminList();
+        showToast(dict.adminSavedToast);
+      });
+
+      document.getElementById("admin-filter-menu").addEventListener("change", renderAdminList);
+      document.getElementById("admin-filter-search").addEventListener("input", renderAdminList);
+
+      document.getElementById("export-menu-btn").addEventListener("click", () => {
+        if (!isAdminUnlocked()) {
+          openAdminAuthModal();
+          return;
+        }
+        const blob = new Blob([JSON.stringify(menuItems, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "campo-kitchen-menu.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("import-menu-file").addEventListener("change", (e) => {
+        if (!isAdminUnlocked()) {
+          openAdminAuthModal();
+          return;
+        }
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("Invalid");
+            menuItems = parsed;
+            cart = {};
+            saveMenuItems(menuItems);
+            renderMenuSwitchButtons();
+            renderCategoryTabs();
+            renderMenu();
+            renderCart();
+            renderAdminList();
+            showToast(t().adminImportedToast);
+          } catch (_) {
+            showToast(t().adminImportErrorToast);
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("reset-menu-btn").addEventListener("click", () => {
+        if (!isAdminUnlocked()) {
+          openAdminAuthModal();
+          return;
+        }
+        if (!confirm(t().adminResetConfirm)) return;
+        menuItems = structuredClone(DEFAULT_MENU_ITEMS);
+        cart = {};
+        saveMenuItems(menuItems);
+        resetDishForm();
+        renderMenuSwitchButtons();
+        renderCategoryTabs();
+        renderMenu();
+        renderCart();
+        renderAdminList();
+        showToast(t().adminResetToast);
+      });
+    }
+
+    // =========================================================================
+    // GENERADOR DE CÓDIGO QR Y TARJETA PNG IMPRIMIBLE
+    // =========================================================================
+    let qrInstance = null;
+
+    function openQrModal() {
+      const input = document.getElementById("qr-url-input");
+      if (!input.value.trim()) {
+        input.value = RESTAURANT_CONFIG.defaultMenuUrl;
+      }
+      document.getElementById("qr-modal").classList.remove("hidden");
+      generateQrCode();
+    }
+
+    function closeQrModal() {
+      document.getElementById("qr-modal").classList.add("hidden");
+    }
+
+    function generateQrCode() {
+      const rawUrl = document.getElementById("qr-url-input").value.trim() || RESTAURANT_CONFIG.defaultMenuUrl;
+      document.getElementById("qr-url-preview").textContent = rawUrl;
+      const box = document.getElementById("qrcode-box");
+      box.innerHTML = "";
+      try {
+        qrInstance = new QRCode(box, {
+          text: rawUrl,
+          width: 164,
+          height: 164,
+          colorDark: "#1c1917",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } catch (_) {
+        showToast(t().qrErrorToast);
+      }
+    }
+
+    function downloadQrCardPng() {
+      const canvasEl = document.querySelector("#qrcode-box canvas");
+      const imgEl = document.querySelector("#qrcode-box img");
+      const sourceEl = canvasEl || imgEl;
+      if (!sourceEl) {
+        showToast(t().qrErrorToast);
+        return;
+      }
+
+      const dict = t();
+      const urlText = document.getElementById("qr-url-input").value.trim() || RESTAURANT_CONFIG.defaultMenuUrl;
+      const cardCanvas = document.createElement("canvas");
+      cardCanvas.width = 720;
+      cardCanvas.height = 900;
+      const ctx = cardCanvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, cardCanvas.width, cardCanvas.height);
+
+      ctx.strokeStyle = "#d97706";
+      ctx.lineWidth = 4;
+      roundRect(ctx, 28, 28, cardCanvas.width - 56, cardCanvas.height - 56, 28);
+      ctx.stroke();
+
+      ctx.fillStyle = "#1c1917";
+      ctx.textAlign = "center";
+      ctx.font = "bold 46px 'Playfair Display', Georgia, serif";
+      ctx.fillText("C A M P O", 360, 125);
+
+      ctx.font = "600 18px Inter, sans-serif";
+      ctx.fillStyle = "#44403c";
+      ctx.fillText("K  I  T  C  H  E  N", 360, 158);
+
+      ctx.strokeStyle = "#1c1917";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(140, 174);
+      ctx.lineTo(580, 174);
+      ctx.stroke();
+
+      ctx.font = "500 17px Inter, sans-serif";
+      ctx.fillStyle = "#78716c";
+      ctx.fillText(dict.qrCardLocation, 360, 206);
+
+      ctx.drawImage(sourceEl, 196, 240, 328, 328);
+
+      ctx.font = "bold 22px Inter, sans-serif";
+      ctx.fillStyle = "#1c1917";
+      ctx.fillText(dict.qrScanText.toUpperCase(), 360, 635);
+
+      ctx.font = "400 15px Inter, sans-serif";
+      ctx.fillStyle = "#57534e";
+      ctx.fillText(urlText.slice(0, 56), 360, 675);
+
+      ctx.font = "italic 16px 'Playfair Display', Georgia, serif";
+      ctx.fillStyle = "#b45309";
+      ctx.fillText(dict.tagline, 360, 765);
+
+      const link = document.createElement("a");
+      link.download = `campo-kitchen-qr-${currentLang}.png`;
+      link.href = cardCanvas.toDataURL("image/png");
+      link.click();
+      showToast(dict.qrDownloadedToast);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // =========================================================================
+    // UTILIDADES Y EVENTOS GLOBALES
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function updateFeaturedButtonUI() {
+      const btn = document.getElementById("filter-featured");
+      btn.className = `inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border text-sm font-medium transition cursor-pointer shrink-0 ${
+        onlyFeatured
+          ? "bg-amber-500 text-wood-950 border-amber-400 font-semibold"
+          : "bg-wood-950/75 text-stone-200 border-amber-500/25 hover:border-amber-400/50"
+      }`;
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+      });
+
+      document.querySelectorAll(".menu-switch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMenu = btn.dataset.menuSwitch;
+          activeCategory = "all";
+          renderMenuSwitchButtons();
+          renderCategoryTabs();
+          renderMenu();
+        });
+      });
+
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search");
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", !searchQuery.trim());
+        renderMenu();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderMenu();
+      });
+
+      document.getElementById("filter-featured").addEventListener("click", () => {
+        onlyFeatured = !onlyFeatured;
+        updateFeaturedButtonUI();
+        renderMenu();
+      });
+
+      document.getElementById("open-cart-bar").addEventListener("click", openCartModal);
+      document.getElementById("open-cart-sticky").addEventListener("click", openCartModal);
+      document.getElementById("close-cart-btn").addEventListener("click", closeCartModal);
+      document.getElementById("cart-backdrop").addEventListener("click", closeCartModal);
+
+      document.getElementById("clear-cart-btn").addEventListener("click", () => {
+        cart = {};
+        renderCart();
+        renderMenu();
+      });
+
+      document.getElementById("copy-order-btn").addEventListener("click", () => {
+        const dict = t();
+        if (Object.keys(cart).length === 0) {
+          showToast(dict.emptyCartToast);
+          return;
+        }
+        navigator.clipboard?.writeText(buildOrderMessage());
+        showToast(dict.copiedToast);
+      });
+
+      document.getElementById("send-whatsapp-btn").addEventListener("click", () => {
+        const dict = t();
+        if (Object.keys(cart).length === 0) {
+          showToast(dict.emptyCartToast);
+          return;
+        }
+        const encoded = encodeURIComponent(buildOrderMessage());
+        window.open(`https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${encoded}`, "_blank", "noopener");
+      });
+
+      document.getElementById("open-qr-hero").addEventListener("click", openQrModal);
+      document.getElementById("open-qr-sticky").addEventListener("click", openQrModal);
+      document.getElementById("footer-qr-btn").addEventListener("click", openQrModal);
+      document.getElementById("close-qr-btn").addEventListener("click", closeQrModal);
+      document.getElementById("qr-backdrop").addEventListener("click", closeQrModal);
+      document.getElementById("qr-url-input").addEventListener("input", generateQrCode);
+      document.getElementById("download-qr-btn").addEventListener("click", downloadQrCardPng);
+      document.getElementById("copy-qr-url-btn").addEventListener("click", () => {
+        const urlVal = document.getElementById("qr-url-input").value.trim() || RESTAURANT_CONFIG.defaultMenuUrl;
+        navigator.clipboard?.writeText(urlVal);
+        showToast(t().linkCopiedToast);
+      });
+
+      document.getElementById("close-admin-btn").addEventListener("click", closeAdminModal);
+      document.getElementById("admin-backdrop").addEventListener("click", closeAdminModal);
+
+      setupAdminAuthEvents();
+      setupAdminFormEvents();
+
+      const stickyHeader = document.getElementById("sticky-header");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 220) {
+          stickyHeader.classList.remove("-translate-y-full");
+          stickyHeader.classList.add("translate-y-0");
+        } else {
+          stickyHeader.classList.add("-translate-y-full");
+          stickyHeader.classList.remove("translate-y-0");
+        }
+      }, { passive: true });
+    }
+
+    // Inicialización
+    applyLogosToDOM();
+    bindEvents();
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
